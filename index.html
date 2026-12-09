@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3f0ec" />
+  <title>Site modelo — estética</title>
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="author" content="" />
+
+  <link rel="canonical" href="" />
+
+  <meta property="og:title" content="" />
+  <meta property="og:description" content="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="" />
+  <meta property="og:image" content="" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="" />
+  <meta name="twitter:description" content="" />
+  <meta name="twitter:image" content="" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23231f20'/><text x='50' y='66' text-anchor='middle' font-size='44' font-family='Georgia, serif' fill='%23f3f0ec'>·</text></svg>" />
+  <script type="application/ld+json" id="schema-jsonld"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a class="brand" href="#topo" data-bind="brand" aria-label="Início">
+        <span class="brand-name" data-bind="brand-name" translate="no"></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu-principal" data-bind="nav" aria-label="Principal"></nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-brand">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="hero-meta" data-bind="hero-meta"></p>
+        <h1 id="hero-brand" class="hero-brand" data-bind="hero-brand" translate="no"></h1>
+        <p class="hero-specialty" data-bind="hero-specialty"></p>
+        <p class="hero-lead" data-bind="hero-lead"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-bind="hero-cta-primary" href="#" target="_blank" rel="noopener noreferrer">
+            Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#casos">Ver casos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cases" id="casos" aria-labelledby="casos-title">
+      <div class="container">
+        <header class="section-header section-header--split">
+          <h2 id="casos-title" data-bind="casos-title">Casos</h2>
+          <p class="section-intro" data-bind="casos-intro"></p>
+        </header>
+        <div class="cases-grid" data-bind="casos-grid"></div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos" aria-labelledby="servicos-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="servicos-title" data-bind="servicos-title">Serviços</h2>
+        </header>
+        <div class="services-list" data-bind="servicos-list"></div>
+      </div>
+    </section>
+
+    <section class="section technique" id="tecnica" aria-labelledby="tecnica-title">
+      <div class="container technique-panel">
+        <p class="technique-eyebrow" data-bind="tecnica-eyebrow"></p>
+        <h2 id="tecnica-title" data-bind="tecnica-title"></h2>
+        <p class="technique-lead" data-bind="tecnica-lead"></p>
+        <p class="technique-body" data-bind="tecnica-body"></p>
+        <a class="btn btn-on-dark" data-bind="tecnica-cta" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2 id="sobre-title">Sobre</h2>
+          <p class="lead" data-bind="sobre-lead"></p>
+          <p data-bind="sobre-texto"></p>
+        </div>
+        <dl class="about-meta">
+          <div>
+            <dt>Registro</dt>
+            <dd translate="no" data-bind="sobre-registro"></dd>
+          </div>
+          <div>
+            <dt>Atendimento</dt>
+            <dd data-bind="sobre-atendimento"></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd><a href="#" target="_blank" rel="noopener noreferrer" translate="no" data-bind="sobre-instagram"></a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <header class="section-header">
+          <h2 id="faq-title" data-bind="faq-title">Dúvidas</h2>
+          <p class="section-intro" data-bind="faq-intro"></p>
+        </header>
+        <div class="faq-list" data-bind="faq-list"></div>
+      </div>
+    </section>
+
+    <section class="section booking" id="agendar" aria-labelledby="agendar-title">
+      <div class="container booking-panel">
+        <div class="booking-copy">
+          <h2 id="agendar-title" data-bind="agendar-title"></h2>
+          <p data-bind="agendar-texto"></p>
+          <ol class="booking-steps" data-bind="agendar-passos"></ol>
+        </div>
+        <div class="booking-actions">
+          <a class="btn btn-primary btn-lg" data-bind="agendar-cta" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-bind="agendar-cta-label">WhatsApp</span>
+          </a>
+          <p class="booking-aside" data-bind="agendar-nota"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name" translate="no" data-bind="footer-name"></p>
+        <p class="footer-cro" translate="no" data-bind="footer-cro"></p>
+        <p class="footer-place" data-bind="footer-place"></p>
+      </div>
+      <div class="footer-links">
+        <a href="#" data-bind="footer-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="#" data-bind="footer-instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#casos">Casos</a>
+      </div>
+      <p class="footer-note" data-bind="footer-note"></p>
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    data-bind="whatsapp-float"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Agendar pelo WhatsApp"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="js/site.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://draanabrezende.com.br/sitemap.xml

@@ -1,0 +1,114 @@
+{
+  "profissional": {
+    "nomeCompleto": "Dra. Nome Completo",
+    "nomeCurto": "Dra. Nome Sobrenome",
+    "nomeHeroLinha1": "Dra. Nome",
+    "nomeHeroLinha2": "Sobrenome",
+    "iniciais": "NS",
+    "tratamento": "Dra. Nome",
+    "registroOrgao": "CRO-SP",
+    "registroNumero": "000000",
+    "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em harmonização facial e lentes em porcelana.",
+    "sobreTexto": "Atendimento na sua região, com precisão técnica e atenção aos detalhes."
+  },
+  "local": {
+    "regiao": "Região — Cidade",
+    "regiaoCurta": "Região, Cidade",
+    "areaServed": "Região, Cidade"
+  },
+  "contato": {
+    "whatsapp": "5511999999999",
+    "whatsappDisplay": "(11) 99999-9999",
+    "instagram": "usuario",
+    "instagramUrl": "https://www.instagram.com/usuario/"
+  },
+  "site": {
+    "dominio": "https://seudominio.com.br/",
+    "titulo": "Dra. Nome | Especialidade — Cidade",
+    "descricao": "Descrição curta para Google (até ~155 caracteres).",
+    "keywords": "palavra1, palavra2, palavra3",
+    "ogTitulo": "Dra. Nome | Especialidade",
+    "ogDescricao": "Frase para compartilhamento em redes.",
+    "ogImagem": "images/og-default.jpg",
+    "twitterTitulo": "Dra. Nome | Especialidade",
+    "twitterDescricao": "Frase curta para Twitter/X.",
+    "themeColor": "#f3f0ec",
+    "schemaType": "Dentist",
+    "schemaDescricao": "Descrição para dados estruturados (SEO).",
+    "medicalSpecialty": "CosmeticDentistry"
+  },
+  "hero": {
+    "especialidade": "Sua especialidade em uma linha",
+    "lead": "Frase de posicionamento."
+  },
+  "nav": [
+    { "href": "#casos", "label": "Casos" },
+    { "href": "#servicos", "label": "Serviços" },
+    { "href": "#tecnica", "label": "Destaque" },
+    { "href": "#sobre", "label": "Sobre" },
+    { "href": "#faq", "label": "Dúvidas" },
+    { "href": "#agendar", "label": "Agendar", "cta": true }
+  ],
+  "casos": {
+    "titulo": "Casos",
+    "intro": "Resultados reais de tratamentos.",
+    "itens": [
+      {
+        "imagem": "images/caso-1.jpg",
+        "alt": "Descrição da foto do caso 1",
+        "label": "Nome do tratamento",
+        "nota": "Detalhe curto",
+        "width": 1600,
+        "height": 1600
+      }
+    ]
+  },
+  "servicos": {
+    "titulo": "Serviços",
+    "itens": [
+      {
+        "titulo": "Serviço 1",
+        "texto": "Descrição do serviço.",
+        "linkLabel": "Falar sobre este serviço",
+        "whatsappMsg": "Olá! Tenho interesse no serviço 1."
+      }
+    ]
+  },
+  "tecnica": {
+    "eyebrow": "Categoria",
+    "titulo": "Nome da técnica",
+    "lead": "Resumo em uma frase.",
+    "texto": "Texto de apoio.",
+    "ctaLabel": "Tirar dúvidas no WhatsApp",
+    "whatsappMsg": "Olá! Quero saber mais sobre a técnica.",
+    "visivel": true
+  },
+  "faq": {
+    "titulo": "Dúvidas",
+    "intro": "Detalhes do seu caso são esclarecidos na avaliação.",
+    "itens": [
+      {
+        "pergunta": "Pergunta frequente?",
+        "resposta": "Resposta clara e aprovada clinicamente.",
+        "aberto": true
+      },
+      {
+        "pergunta": "Como agendar?",
+        "resposta": "Informe o tratamento de interesse e combine o horário.",
+        "incluirWhatsappNaResposta": true
+      }
+    ]
+  },
+  "agendamento": {
+    "titulo": "Agende pelo WhatsApp",
+    "texto": "O agendamento é feito diretamente. Conte o que você busca e tire as primeiras dúvidas.",
+    "passos": [
+      "Envie uma mensagem",
+      "Conte seu objetivo",
+      "Combine a avaliação"
+    ],
+    "nota": "Endereço e horário confirmados no contato.",
+    "whatsappMsg": "Olá! Gostaria de agendar uma avaliação.",
+    "rodapeNota": "Agendamentos pelo WhatsApp. Endereço e horários confirmados no contato."
+  }
+}
