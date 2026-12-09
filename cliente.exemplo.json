@@ -8,11 +8,11 @@
     "tratamento": "Dra. Nome",
     "registroOrgao": "CRO-SP",
     "registroNumero": "000000",
-    "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em harmonização facial e lentes em porcelana.",
-    "sobreTexto": "Atendimento na sua região, com precisão técnica e atenção aos detalhes."
+    "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em odontologia estética.",
+    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes."
   },
   "local": {
-    "regiao": "Região — Cidade",
+    "regiao": "Sua região — Cidade",
     "regiaoCurta": "Região, Cidade",
     "areaServed": "Região, Cidade"
   },
@@ -24,22 +24,22 @@
   },
   "site": {
     "dominio": "https://seudominio.com.br/",
-    "titulo": "Dra. Nome | Especialidade — Cidade",
-    "descricao": "Descrição curta para Google (até ~155 caracteres).",
-    "keywords": "palavra1, palavra2, palavra3",
-    "ogTitulo": "Dra. Nome | Especialidade",
-    "ogDescricao": "Frase para compartilhamento em redes.",
+    "titulo": "Dra. Nome Sobrenome | Odontologia estética",
+    "descricao": "Odontologia estética com atendimento personalizado. Agende sua avaliação pelo WhatsApp.",
+    "keywords": "odontologia estética, dentista, harmonização facial, lentes de porcelana",
+    "ogTitulo": "Dra. Nome Sobrenome | Odontologia estética",
+    "ogDescricao": "Atendimento personalizado em odontologia estética. Agende pelo WhatsApp.",
     "ogImagem": "images/og-default.jpg",
-    "twitterTitulo": "Dra. Nome | Especialidade",
-    "twitterDescricao": "Frase curta para Twitter/X.",
+    "twitterTitulo": "Dra. Nome Sobrenome | Odontologia estética",
+    "twitterDescricao": "Atendimento personalizado em odontologia estética.",
     "themeColor": "#f3f0ec",
     "schemaType": "Dentist",
-    "schemaDescricao": "Descrição para dados estruturados (SEO).",
+    "schemaDescricao": "Dentista com foco em odontologia estética.",
     "medicalSpecialty": "CosmeticDentistry"
   },
   "hero": {
-    "especialidade": "Sua especialidade em uma linha",
-    "lead": "Frase de posicionamento."
+    "especialidade": "Odontologia estética",
+    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso."
   },
   "nav": [
     { "href": "#casos", "label": "Casos" },
@@ -55,9 +55,17 @@
     "itens": [
       {
         "imagem": "images/caso-1.jpg",
-        "alt": "Descrição da foto do caso 1",
-        "label": "Nome do tratamento",
-        "nota": "Detalhe curto",
+        "alt": "Caso clínico 1 — substitua esta imagem",
+        "label": "Tratamento 1",
+        "nota": "Descreva o resultado em uma linha",
+        "width": 1600,
+        "height": 1600
+      },
+      {
+        "imagem": "images/caso-2.jpg",
+        "alt": "Caso clínico 2 — substitua esta imagem",
+        "label": "Tratamento 2",
+        "nota": "Descreva o resultado em uma linha",
         "width": 1600,
         "height": 1600
       }
@@ -68,19 +76,31 @@
     "itens": [
       {
         "titulo": "Serviço 1",
-        "texto": "Descrição do serviço.",
+        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
         "linkLabel": "Falar sobre este serviço",
         "whatsappMsg": "Olá! Tenho interesse no serviço 1."
+      },
+      {
+        "titulo": "Serviço 2",
+        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
+        "linkLabel": "Falar sobre este serviço",
+        "whatsappMsg": "Olá! Tenho interesse no serviço 2."
+      },
+      {
+        "titulo": "Serviço 3",
+        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
+        "linkLabel": "Falar sobre este serviço",
+        "whatsappMsg": "Olá! Tenho interesse no serviço 3."
       }
     ]
   },
   "tecnica": {
-    "eyebrow": "Categoria",
-    "titulo": "Nome da técnica",
-    "lead": "Resumo em uma frase.",
-    "texto": "Texto de apoio.",
+    "eyebrow": "Destaque",
+    "titulo": "Técnica ou diferencial",
+    "lead": "Resumo em uma frase do que diferencia o atendimento.",
+    "texto": "Texto de apoio curto. Explique o benefício sem promessas absolutas.",
     "ctaLabel": "Tirar dúvidas no WhatsApp",
-    "whatsappMsg": "Olá! Quero saber mais sobre a técnica.",
+    "whatsappMsg": "Olá! Quero saber mais sobre o diferencial do atendimento.",
     "visivel": true
   },
   "faq": {
@@ -88,9 +108,13 @@
     "intro": "Detalhes do seu caso são esclarecidos na avaliação.",
     "itens": [
       {
-        "pergunta": "Pergunta frequente?",
-        "resposta": "Resposta clara e aprovada clinicamente.",
+        "pergunta": "Como funciona a avaliação?",
+        "resposta": "Na avaliação presencial conversamos sobre o seu objetivo, analisamos o caso e alinhamos o plano de tratamento.",
         "aberto": true
+      },
+      {
+        "pergunta": "Os resultados ficam naturais?",
+        "resposta": "O planejamento é individualizado, com foco em equilíbrio e naturalidade para o seu caso."
       },
       {
         "pergunta": "Como agendar?",

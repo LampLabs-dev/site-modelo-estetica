@@ -1,71 +1,71 @@
 {
   "profissional": {
-    "nomeCompleto": "Dra. Ana Beatriz Rezende Muniz",
-    "nomeCurto": "Dra. Ana Rezende",
-    "nomeHeroLinha1": "Dra. Ana",
-    "nomeHeroLinha2": "Rezende",
-    "iniciais": "AR",
-    "tratamento": "Dra. Ana",
+    "nomeCompleto": "Dra. Nome Completo",
+    "nomeCurto": "Dra. Nome Sobrenome",
+    "nomeHeroLinha1": "Dra. Nome",
+    "nomeHeroLinha2": "Sobrenome",
+    "iniciais": "NS",
+    "tratamento": "Dra. Nome",
     "registroOrgao": "CRO-SP",
-    "registroNumero": "174808",
-    "sobreLead": "A <strong translate=\"no\">Dra. Ana Beatriz Rezende Muniz</strong> é dentista com foco em harmonização facial e lentes em porcelana.",
-    "sobreTexto": "Atendimento na Zona Norte de São Paulo, com precisão técnica e atenção aos detalhes."
+    "registroNumero": "000000",
+    "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em odontologia estética.",
+    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes."
   },
   "local": {
-    "regiao": "Zona Norte de São Paulo",
-    "regiaoCurta": "Zona Norte, São Paulo",
-    "areaServed": "Zona Norte, São Paulo"
+    "regiao": "Sua região — Cidade",
+    "regiaoCurta": "Região, Cidade",
+    "areaServed": "Região, Cidade"
   },
   "contato": {
-    "whatsapp": "5511946248697",
-    "whatsappDisplay": "(11) 94624-8697",
-    "instagram": "dra.anabrezende",
-    "instagramUrl": "https://www.instagram.com/dra.anabrezende/"
+    "whatsapp": "5511999999999",
+    "whatsappDisplay": "(11) 99999-9999",
+    "instagram": "usuario",
+    "instagramUrl": "https://www.instagram.com/usuario/"
   },
   "site": {
-    "dominio": "https://draanabrezende.com.br/",
-    "titulo": "Dra. Ana Rezende | Lentes de Porcelana e Harmonização Facial — Zona Norte SP",
-    "descricao": "Dra. Ana Beatriz Rezende Muniz, CRO-SP 174808. Lentes em porcelana com técnica zero desgaste, preenchimento labial e harmonização facial na Zona Norte de São Paulo.",
-    "keywords": "lentes de porcelana São Paulo, lente de contato dental Zona Norte, preenchimento labial São Paulo, harmonização facial Zona Norte, dentista estética São Paulo, CRO-SP 174808",
-    "ogTitulo": "Dra. Ana Rezende | Lentes de porcelana e harmonização facial",
-    "ogDescricao": "Transformar sorrisos vai além da estética: é devolver confiança, saúde e autoestima. Zona Norte — São Paulo.",
+    "dominio": "https://seudominio.com.br/",
+    "titulo": "Dra. Nome Sobrenome | Odontologia estética",
+    "descricao": "Odontologia estética com atendimento personalizado. Agende sua avaliação pelo WhatsApp.",
+    "keywords": "odontologia estética, dentista, harmonização facial, lentes de porcelana",
+    "ogTitulo": "Dra. Nome Sobrenome | Odontologia estética",
+    "ogDescricao": "Atendimento personalizado em odontologia estética. Agende pelo WhatsApp.",
     "ogImagem": "images/og-default.jpg",
-    "twitterTitulo": "Dra. Ana Rezende | Odontologia estética",
-    "twitterDescricao": "Lentes em porcelana, preenchimento labial e harmonização facial na Zona Norte de São Paulo.",
+    "twitterTitulo": "Dra. Nome Sobrenome | Odontologia estética",
+    "twitterDescricao": "Atendimento personalizado em odontologia estética.",
     "themeColor": "#f3f0ec",
     "schemaType": "Dentist",
-    "schemaDescricao": "Dentista com foco em odontologia estética: lentes em porcelana, preenchimento labial e harmonização facial na Zona Norte de São Paulo.",
+    "schemaDescricao": "Dentista com foco em odontologia estética.",
     "medicalSpecialty": "CosmeticDentistry"
   },
   "hero": {
-    "especialidade": "Lentes em porcelana e harmonização facial",
-    "lead": "Transformar sorrisos vai além da estética: é devolver confiança, saúde e autoestima."
+    "especialidade": "Odontologia estética",
+    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso."
   },
   "nav": [
     { "href": "#casos", "label": "Casos" },
     { "href": "#servicos", "label": "Serviços" },
-    { "href": "#tecnica", "label": "Zero desgaste" },
+    { "href": "#tecnica", "label": "Destaque" },
     { "href": "#sobre", "label": "Sobre" },
     { "href": "#faq", "label": "Dúvidas" },
     { "href": "#agendar", "label": "Agendar", "cta": true }
   ],
   "casos": {
     "titulo": "Casos",
-    "intro": "Resultados reais de tratamentos feitos pela Dra. Ana.",
+    "intro": "Resultados reais de tratamentos.",
     "itens": [
       {
-        "imagem": "images/lentes-porcelana-web.jpg",
-        "alt": "Caso clínico de lentes em porcelana: comparação do sorriso antes e depois do tratamento.",
-        "label": "Lentes em porcelana",
-        "nota": "Técnica zero desgaste, quando indicada",
+        "imagem": "images/caso-1.jpg",
+        "alt": "Caso clínico 1 — substitua esta imagem",
+        "label": "Tratamento 1",
+        "nota": "Descreva o resultado em uma linha",
         "width": 1600,
         "height": 1600
       },
       {
-        "imagem": "images/1ml-labios-web.jpg",
-        "alt": "Caso clínico de preenchimento labial com 1 ml: comparação antes e depois.",
-        "label": "Preenchimento labial",
-        "nota": "1 ml — definição, contorno e volume na medida",
+        "imagem": "images/caso-2.jpg",
+        "alt": "Caso clínico 2 — substitua esta imagem",
+        "label": "Tratamento 2",
+        "nota": "Descreva o resultado em uma linha",
         "width": 1600,
         "height": 1600
       }
@@ -75,32 +75,32 @@
     "titulo": "Serviços",
     "itens": [
       {
-        "titulo": "Lentes em porcelana",
-        "texto": "Tratamento estético do sorriso com lentes de porcelana, incluindo a técnica zero desgaste — usada para preservar a estrutura dental quando o caso permite.",
-        "linkLabel": "Falar sobre lentes",
-        "whatsappMsg": "Olá, Dra. Ana! Tenho interesse em lentes em porcelana."
+        "titulo": "Serviço 1",
+        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
+        "linkLabel": "Falar sobre este serviço",
+        "whatsappMsg": "Olá! Tenho interesse no serviço 1."
       },
       {
-        "titulo": "Preenchimento labial",
-        "texto": "Procedimento com foco em definição, contorno e volume na medida, para realçar a beleza natural dos lábios — inclusive em casos com 1 ml, conforme a indicação.",
-        "linkLabel": "Falar sobre preenchimento",
-        "whatsappMsg": "Olá, Dra. Ana! Tenho interesse em preenchimento labial."
+        "titulo": "Serviço 2",
+        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
+        "linkLabel": "Falar sobre este serviço",
+        "whatsappMsg": "Olá! Tenho interesse no serviço 2."
       },
       {
-        "titulo": "Harmonização facial",
-        "texto": "Harmonização orofacial (HOF) para equilibrar sorriso e lábios, com planejamento individualizado para cada paciente.",
-        "linkLabel": "Falar sobre harmonização",
-        "whatsappMsg": "Olá, Dra. Ana! Tenho interesse em harmonização facial."
+        "titulo": "Serviço 3",
+        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
+        "linkLabel": "Falar sobre este serviço",
+        "whatsappMsg": "Olá! Tenho interesse no serviço 3."
       }
     ]
   },
   "tecnica": {
-    "eyebrow": "Lentes em porcelana",
-    "titulo": "Zero desgaste",
-    "lead": "Abordagem que busca preservar a estrutura dental saudável, quando clinicamente indicado.",
-    "texto": "A ideia é tratar o sorriso sem “estragar” os dentes — sempre a partir da avaliação presencial do seu caso.",
+    "eyebrow": "Destaque",
+    "titulo": "Técnica ou diferencial",
+    "lead": "Resumo em uma frase do que diferencia o atendimento.",
+    "texto": "Texto de apoio curto. Explique o benefício sem promessas absolutas.",
     "ctaLabel": "Tirar dúvidas no WhatsApp",
-    "whatsappMsg": "Olá, Dra. Ana! Quero saber mais sobre a técnica zero desgaste.",
+    "whatsappMsg": "Olá! Quero saber mais sobre o diferencial do atendimento.",
     "visivel": true
   },
   "faq": {
@@ -108,35 +108,31 @@
     "intro": "Detalhes do seu caso são esclarecidos na avaliação.",
     "itens": [
       {
-        "pergunta": "A lente de porcelana estraga o dente?",
-        "resposta": "Na técnica zero desgaste, o objetivo é preservar a estrutura dental saudável sempre que o caso permitir. A indicação e o planejamento dependem da avaliação presencial.",
+        "pergunta": "Como funciona a avaliação?",
+        "resposta": "Na avaliação presencial conversamos sobre o seu objetivo, analisamos o caso e alinhamos o plano de tratamento.",
         "aberto": true
       },
       {
-        "pergunta": "Como é a remoção de uma lente de porcelana?",
-        "resposta": "A remoção segue protocolo clínico individual. Converse com a Dra. Ana na avaliação para entender o que se aplica ao seu caso."
+        "pergunta": "Os resultados ficam naturais?",
+        "resposta": "O planejamento é individualizado, com foco em equilíbrio e naturalidade para o seu caso."
       },
       {
-        "pergunta": "O preenchimento labial fica artificial?",
-        "resposta": "O foco do trabalho é definição, contorno e volume na medida, realçando a beleza natural dos lábios — inclusive em protocolos com 1 ml, quando indicado."
-      },
-      {
-        "pergunta": "Como agendar uma avaliação?",
-        "resposta": "Pelo WhatsApp. Informe o tratamento de interesse e combine o horário para atendimento na Zona Norte de São Paulo.",
+        "pergunta": "Como agendar?",
+        "resposta": "Informe o tratamento de interesse e combine o horário.",
         "incluirWhatsappNaResposta": true
       }
     ]
   },
   "agendamento": {
     "titulo": "Agende pelo WhatsApp",
-    "texto": "O agendamento é feito diretamente com a Dra. Ana. Conte o que você busca — lentes, preenchimento ou harmonização — e tire as primeiras dúvidas.",
+    "texto": "O agendamento é feito diretamente. Conte o que você busca e tire as primeiras dúvidas.",
     "passos": [
       "Envie uma mensagem",
       "Conte seu objetivo",
-      "Combine a avaliação na Zona Norte"
+      "Combine a avaliação"
     ],
     "nota": "Endereço e horário confirmados no contato.",
-    "whatsappMsg": "Olá, Dra. Ana! Gostaria de agendar uma avaliação.",
+    "whatsappMsg": "Olá! Gostaria de agendar uma avaliação.",
     "rodapeNota": "Agendamentos pelo WhatsApp. Endereço e horários confirmados no contato."
   }
 }
