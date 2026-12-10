@@ -1,4 +1,5 @@
-{
+// Dados da clínica — edite este arquivo para cada cliente.
+window.__CLIENTE__ = {
   "profissional": {
     "nomeCompleto": "Dra. Nome Completo",
     "nomeCurto": "Dra. Nome Sobrenome",
@@ -42,28 +43,49 @@
     "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso."
   },
   "nav": [
-    { "href": "#casos", "label": "Casos" },
-    { "href": "#servicos", "label": "Serviços" },
-    { "href": "#tecnica", "label": "Destaque" },
-    { "href": "#sobre", "label": "Sobre" },
-    { "href": "#faq", "label": "Dúvidas" },
-    { "href": "#agendar", "label": "Agendar", "cta": true }
+    {
+      "href": "#casos",
+      "label": "Casos"
+    },
+    {
+      "href": "#servicos",
+      "label": "Serviços"
+    },
+    {
+      "href": "#tecnica",
+      "label": "Destaque"
+    },
+    {
+      "href": "#sobre",
+      "label": "Sobre"
+    },
+    {
+      "href": "#faq",
+      "label": "Dúvidas"
+    },
+    {
+      "href": "#agendar",
+      "label": "Agendar",
+      "cta": true
+    }
   ],
   "casos": {
     "titulo": "Casos",
-    "intro": "Resultados reais de tratamentos.",
+    "intro": "Resultados reais de tratamentos. Arraste a barra para comparar o antes e o depois.",
     "itens": [
       {
-        "imagem": "images/caso-1.jpg",
-        "alt": "Caso clínico 1 — substitua esta imagem",
+        "antes": "images/caso-1-antes.svg",
+        "depois": "images/caso-1-depois.svg",
+        "alt": "Caso clínico 1 — substitua estas imagens",
         "label": "Tratamento 1",
         "nota": "Descreva o resultado em uma linha",
         "width": 1600,
         "height": 1600
       },
       {
-        "imagem": "images/caso-2.jpg",
-        "alt": "Caso clínico 2 — substitua esta imagem",
+        "antes": "images/caso-2-antes.svg",
+        "depois": "images/caso-2-depois.svg",
+        "alt": "Caso clínico 2 — substitua estas imagens",
         "label": "Tratamento 2",
         "nota": "Descreva o resultado em uma linha",
         "width": 1600,
@@ -76,18 +98,21 @@
     "itens": [
       {
         "titulo": "Serviço 1",
+        "icone": "dente",
         "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
         "linkLabel": "Falar sobre este serviço",
         "whatsappMsg": "Olá! Tenho interesse no serviço 1."
       },
       {
         "titulo": "Serviço 2",
+        "icone": "sorriso",
         "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
         "linkLabel": "Falar sobre este serviço",
         "whatsappMsg": "Olá! Tenho interesse no serviço 2."
       },
       {
         "titulo": "Serviço 3",
+        "icone": "escudo",
         "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
         "linkLabel": "Falar sobre este serviço",
         "whatsappMsg": "Olá! Tenho interesse no serviço 3."
@@ -135,4 +160,4 @@
     "whatsappMsg": "Olá! Gostaria de agendar uma avaliação.",
     "rodapeNota": "Agendamentos pelo WhatsApp. Endereço e horários confirmados no contato."
   }
-}
+};

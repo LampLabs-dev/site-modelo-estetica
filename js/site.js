@@ -1,5 +1,36 @@
 (() => {
-  const CONFIG_URL = "cliente.json";
+  const ICONS = {
+    brilho:
+      '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/>',
+    sorriso:
+      '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+    dente:
+      '<path d="M7 3C4.8 3 3 4.8 3 7c0 3 1.5 5 2 8 .4 2.5 1 6 2.5 6s2-3 2.5-5c.3-1 .7-1.5 2-1.5s1.7.5 2 1.5c.5 2 1 5 2.5 5s2.1-3.5 2.5-6c.5-3 2-5 2-8 0-2.2-1.8-4-4-4-1.8 0-3 1-5 1S8.8 3 7 3z"/>',
+    escudo: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    mensagem: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    objetivo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    registro: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-2.5 5 2.5-1.5-7"/>',
+    local: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    instagram:
+      '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+    setas: '<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>',
+  };
+
+  const FILLED_ICONS = {
+    whatsapp:
+      '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>',
+  };
+
+  const PASSO_ICONES = ["mensagem", "objetivo", "calendario"];
+
+  const icon = (name, className = "icon") => {
+    if (FILLED_ICONS[name]) {
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${FILLED_ICONS[name]}</svg>`;
+    }
+    const paths = ICONS[name] || ICONS.brilho;
+    return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  };
 
   const waLink = (numero, mensagem) => {
     const base = `https://wa.me/${numero}`;
@@ -159,18 +190,44 @@
     const grid = section.querySelector("[data-bind='casos-grid']");
     if (!grid) return;
 
-    grid.innerHTML = c.casos.itens
-      .map(
-        (item) => `
-      <figure class="case">
+    const caseImg = (src, alt, item, extraClass = "") => `
         <img
-          src="${item.imagem}"
-          alt="${item.alt}"
+          ${extraClass ? `class="${extraClass}"` : ""}
+          src="${src}"
+          alt="${alt}"
           width="${item.width || 1600}"
           height="${item.height || 1600}"
           loading="lazy"
           decoding="async"
-        />
+        />`;
+
+    const caseMedia = (item) => {
+      if (!item.antes || !item.depois) return caseImg(item.imagem, item.alt, item);
+      return `
+        <div class="compare" style="--pos: 50%">
+          ${caseImg(item.depois, `Depois: ${item.alt}`, item)}
+          ${caseImg(item.antes, `Antes: ${item.alt}`, item, "compare-before")}
+          <span class="compare-label compare-label--before" aria-hidden="true">Antes</span>
+          <span class="compare-label compare-label--after" aria-hidden="true">Depois</span>
+          <span class="compare-handle" aria-hidden="true">
+            <span class="compare-knob">${icon("setas")}</span>
+          </span>
+          <input
+            class="compare-range"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Comparar antes e depois: ${item.label}"
+          />
+        </div>`;
+    };
+
+    grid.innerHTML = c.casos.itens
+      .map(
+        (item) => `
+      <figure class="case">
+        ${caseMedia(item)}
         <figcaption>
           <span class="case-label">${item.label}</span>
           <span class="case-note">${item.nota}</span>
@@ -194,7 +251,10 @@
       .map(
         (item) => `
       <article class="service">
-        <h3>${item.titulo}</h3>
+        <div class="service-title">
+          <span class="icon-badge">${icon(item.icone)}</span>
+          <h3>${item.titulo}</h3>
+        </div>
         <div class="service-body">
           <p>${item.texto}</p>
           <a class="text-link" href="${waLink(c.contato.whatsapp, item.whatsappMsg)}" target="_blank" rel="noopener noreferrer">
@@ -210,7 +270,7 @@
     const section = document.querySelector("#tecnica");
     if (!section) return;
 
-    if (c.tecnica?.visivel === false) {
+    if (!c.tecnica || c.tecnica.visivel === false) {
       section.hidden = true;
       return;
     }
@@ -250,8 +310,12 @@
 
     const ig = document.querySelector("[data-bind='sobre-instagram']");
     if (ig) {
-      ig.href = c.contato.instagramUrl;
-      ig.textContent = `@${c.contato.instagram}`;
+      const temInstagram = Boolean(c.contato.instagramUrl && c.contato.instagram);
+      ig.closest("div").hidden = !temInstagram;
+      if (temInstagram) {
+        ig.href = c.contato.instagramUrl;
+        ig.textContent = `@${c.contato.instagram}`;
+      }
     }
   };
 
@@ -294,7 +358,13 @@
 
     const steps = document.querySelector("[data-bind='agendar-passos']");
     if (steps) {
-      steps.innerHTML = (c.agendamento.passos || []).map((s) => `<li>${s}</li>`).join("");
+      steps.innerHTML = (c.agendamento.passos || [])
+        .map((passo, i) => {
+          const texto = typeof passo === "string" ? passo : passo.texto;
+          const nome = (typeof passo === "object" && passo.icone) || PASSO_ICONES[i] || "brilho";
+          return `<li>${icon(nome)}<span>${texto}</span></li>`;
+        })
+        .join("");
     }
 
     const cta = document.querySelector("[data-bind='agendar-cta']");
@@ -322,7 +392,10 @@
     if (wa) wa.href = waLink(c.contato.whatsapp);
 
     const ig = document.querySelector("[data-bind='footer-instagram']");
-    if (ig) ig.href = c.contato.instagramUrl;
+    if (ig) {
+      ig.hidden = !c.contato.instagramUrl;
+      if (c.contato.instagramUrl) ig.href = c.contato.instagramUrl;
+    }
 
     const note = document.querySelector("[data-bind='footer-note']");
     if (note) note.textContent = c.agendamento.rodapeNota;
@@ -335,31 +408,43 @@
     float.setAttribute("aria-label", "Agendar pelo WhatsApp");
   };
 
+  const applyIcons = () => {
+    document.querySelectorAll("[data-icon]").forEach((el) => {
+      el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
+      el.removeAttribute("data-icon");
+    });
+  };
+
   const apply = (c) => {
-    applyHead(c);
-    applyNav(c);
-    applyHero(c);
-    applyCasos(c);
-    applyServicos(c);
-    applyTecnica(c);
-    applySobre(c);
-    applyFaq(c);
-    applyAgendamento(c);
-    applyFooter(c);
-    applyFloat(c);
+    const steps = [
+      applyIcons,
+      applyHead,
+      applyNav,
+      applyHero,
+      applyCasos,
+      applyServicos,
+      applyTecnica,
+      applySobre,
+      applyFaq,
+      applyAgendamento,
+      applyFooter,
+      applyFloat,
+    ];
+    steps.forEach((step) => {
+      try {
+        step(c);
+      } catch (err) {
+        console.error(`Erro em ${step.name}:`, err);
+      }
+    });
     document.documentElement.dataset.siteReady = "true";
     document.dispatchEvent(new CustomEvent("site:ready", { detail: c }));
   };
 
-  const boot = async () => {
+  const boot = () => {
     try {
-      let config = window.__CLIENTE__;
-      if (!config) {
-        const res = await fetch(CONFIG_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error(`Não foi possível carregar ${CONFIG_URL}`);
-        config = await res.json();
-      }
-      apply(config);
+      if (!window.__CLIENTE__) throw new Error("window.__CLIENTE__ não definido");
+      apply(window.__CLIENTE__);
     } catch (err) {
       console.error(err);
       const banner = document.createElement("div");
@@ -367,7 +452,7 @@
       banner.style.cssText =
         "position:fixed;inset:auto 1rem 1rem;z-index:9999;background:#7a3b47;color:#fff;padding:0.85rem 1rem;border-radius:0.6rem;font:500 0.95rem/1.4 system-ui,sans-serif;max-width:28rem;";
       banner.textContent =
-        "Não foi possível carregar cliente.json. Sirva a pasta por HTTP (ex.: python -m http.server) e confira o arquivo.";
+        "Não foi possível carregar os dados da clínica. Confira se js/cliente.js existe e não tem erro de digitação.";
       document.body.appendChild(banner);
     }
   };

@@ -1,7 +1,7 @@
 /* Site modelo — estética odontológica
    Direção: marca tipográfica como herói; luz fria de esmalte; rosa só como acento;
    casos com peso editorial; Newsreader + Source Sans 3
-   Conteúdo personalizado via cliente.json */
+   Conteúdo personalizado via js/cliente.js */
 
 :root {
   --ink: #231f20;
@@ -32,6 +32,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -386,6 +390,27 @@ strong {
   width: 100%;
 }
 
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--rose-mist);
+  color: var(--rose-deep);
+}
+
+.icon-badge .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
 .text-link {
   display: inline-block;
   margin-top: 0.85rem;
@@ -478,6 +503,109 @@ strong {
   background: var(--porcelain-deep);
 }
 
+.compare {
+  --pos: 50%;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--porcelain-deep);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.compare img {
+  display: block;
+  border-radius: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.compare .compare-before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare-label {
+  position: absolute;
+  top: 1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 250, 0.88);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.compare-label--before {
+  left: 1rem;
+}
+
+.compare-label--after {
+  right: 1rem;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgba(35, 31, 32, 0.08);
+  pointer-events: none;
+}
+
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--rose-deep);
+  box-shadow: 0 6px 18px rgba(35, 31, 32, 0.18);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s var(--ease);
+}
+
+.compare-knob .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.compare.is-dragging .compare-knob {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.compare-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.compare:has(.compare-range:focus-visible) .compare-knob {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .case figcaption {
   display: grid;
   gap: 0.25rem;
@@ -528,6 +656,12 @@ strong {
   line-height: 1.05;
   color: var(--ink);
   text-wrap: balance;
+}
+
+.service-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .service-body p {
@@ -607,6 +741,9 @@ strong {
 }
 
 .about-meta dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--muted);
@@ -618,6 +755,12 @@ strong {
   font-size: 1.1rem;
   color: var(--ink);
   font-weight: 600;
+}
+
+.about-meta dt .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--rose);
 }
 
 .about-meta a {
@@ -721,10 +864,23 @@ strong {
 
 .booking-steps {
   margin: 0;
-  padding-left: 1.2rem;
+  padding: 0;
+  list-style: none;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.7rem;
   color: #c7bfba;
+}
+
+.booking-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.booking-steps .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #e3b9c0;
 }
 
 .booking-actions {
@@ -789,6 +945,9 @@ strong {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   text-decoration: none;
   color: #d4ceca;
   font-size: 0.95rem;
@@ -806,6 +965,25 @@ strong {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.85rem;
   color: #7f7672;
+}
+
+.footer-credit {
+  grid-column: 1 / -1;
+  margin: -0.4rem 0 0;
+  font-size: 0.8rem;
+  color: #7f7672;
+}
+
+.footer-credit a {
+  color: #b8afab;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-credit a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* Float WhatsApp */
