@@ -43,6 +43,26 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rose-deep) var(--porcelain);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--porcelain);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rose-deep);
+  border: 2px solid var(--porcelain);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose-darker);
 }
 
 body {
@@ -191,6 +211,13 @@ strong {
 
 .nav a:hover {
   color: var(--rose-deep);
+}
+
+.nav a.is-active:not(.nav-cta) {
+  color: var(--rose-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.5em;
 }
 
 .nav-cta {
@@ -1274,8 +1301,7 @@ strong {
     gap: 0;
     padding: 0.5rem var(--gutter) 1.15rem;
     padding-bottom: max(1.15rem, env(safe-area-inset-bottom));
-    background: rgba(255, 250, 251, 0.98);
-    backdrop-filter: blur(12px);
+    background: #fffafb;
     border-bottom: 1px solid var(--line);
     overscroll-behavior: contain;
   }

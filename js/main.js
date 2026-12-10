@@ -115,9 +115,51 @@
     });
   };
 
+  /* Scroll-spy: destaca no menu a seção visível. */
+  const setupScrollSpy = () => {
+    if (!nav || !("IntersectionObserver" in window)) return;
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const sections = links
+      .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+      .filter(Boolean);
+    const hero = document.getElementById("topo");
+    if (hero) sections.unshift(hero);
+
+    const setActive = (id) => {
+      links.forEach((link) => {
+        const active = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    const ratios = new Map();
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let bestId = "topo";
+        let bestRatio = 0;
+        sections.forEach((section) => {
+          const ratio = ratios.get(section.id) || 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = section.id;
+          }
+        });
+        if (bestRatio > 0 || window.scrollY < 80) setActive(bestId);
+      },
+      { rootMargin: "-18% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.55, 0.75] }
+    );
+    sections.forEach((section) => spy.observe(section));
+  };
+
   const onSiteReady = () => {
     setupFaq();
     setupCompare();
+    setupScrollSpy();
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
