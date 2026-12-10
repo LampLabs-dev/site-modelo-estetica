@@ -2,38 +2,51 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#fdf4f6" />
-  <title>Site modelo — estética</title>
-  <meta name="description" content="" />
-  <meta name="keywords" content="" />
-  <meta name="author" content="" />
+  <!--
+    PREENCHER POR CLIENTE (copiar de js/cliente.js — ver docs/CLIENTE.md#meta-tags-no-indexhtml).
+    WhatsApp, Instagram, Facebook e X não executam JavaScript: a prévia do link usa o que estiver escrito aqui.
+    og:image e twitter:image = URL absoluta (dominio + caminho).
+  -->
+  <title>Dra. Mariana Alves | Odontologia estética em Moema</title>
+  <meta name="description" content="Lentes de porcelana, clareamento e harmonização do sorriso em Moema, São Paulo. Planejamento individual e agendamento pelo WhatsApp." />
+  <meta name="author" content="Dra. Mariana Alves" />
+  <link rel="canonical" href="https://lamplabs-dev.github.io/site-modelo-estetica/" />
 
-  <link rel="canonical" href="" />
-
-  <meta property="og:title" content="" />
-  <meta property="og:description" content="" />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dra. Mariana Alves | Odontologia estética em Moema" />
+  <meta property="og:description" content="Odontologia estética com planejamento individual. Agende sua avaliação pelo WhatsApp." />
+  <meta property="og:url" content="https://lamplabs-dev.github.io/site-modelo-estetica/" />
+  <meta property="og:site_name" content="Dra. Mariana Alves" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:url" content="" />
-  <meta property="og:image" content="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://lamplabs-dev.github.io/site-modelo-estetica/assets/img/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dra. Mariana Alves" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="" />
-  <meta name="twitter:description" content="" />
-  <meta name="twitter:image" content="" />
+  <meta name="twitter:title" content="Dra. Mariana Alves | Odontologia estética em Moema" />
+  <meta name="twitter:description" content="Odontologia estética com planejamento individual. Agende sua avaliação pelo WhatsApp." />
+  <meta name="twitter:image" content="https://lamplabs-dev.github.io/site-modelo-estetica/assets/img/og.jpg" />
+  <meta name="twitter:image:alt" content="Dra. Mariana Alves" />
+  <!-- FIM DO BLOCO POR CLIENTE -->
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any" />
+  <link rel="icon" href="assets/img/icon.png" type="image/png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="assets/img/icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%239c4a65'/><text x='50' y='66' text-anchor='middle' font-size='44' font-family='Georgia, serif' fill='%23ffffff'>·</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
   <script type="application/ld+json" id="schema-jsonld"></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">Ative o JavaScript para ver os serviços, os casos e o link de agendamento.</p>
+  </noscript>
 
   <header class="site-header" id="topo">
     <div class="header-inner">
@@ -49,7 +62,7 @@
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="container hero-inner" data-bind="hero-inner">
@@ -177,7 +190,7 @@
       <p class="footer-note" data-bind="footer-note"></p>
       <p class="footer-credit">
         Desenvolvido por
-        <a href="https://lamplabs-dev.github.io/site-lamplabs/" target="_blank" rel="noopener" translate="no">LampLabs</a>
+        <a href="https://lamplabs-dev.github.io/site-lamplabs/" target="_blank" rel="noopener noreferrer" translate="no">LampLabs</a>
       </p>
     </div>
   </footer>

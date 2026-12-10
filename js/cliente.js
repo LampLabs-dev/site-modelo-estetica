@@ -1,49 +1,48 @@
 // Dados da clínica — edite este arquivo para cada cliente.
+// Campos e regras explicados em docs/CLIENTE.md; esqueleto comentado em js/cliente.exemplo.js.
+// Demo: Dra. Mariana Alves é uma profissional fictícia; registro, telefone e endereço não são reais.
 window.__CLIENTE__ = {
   "profissional": {
-    "nomeCompleto": "Dra. Nome Completo",
-    "nomeCurto": "Dra. Nome Sobrenome",
-    "nomeHeroLinha1": "Dra. Nome",
-    "nomeHeroLinha2": "Sobrenome",
-    "iniciais": "NS",
-    "tratamento": "Dra. Nome",
+    "nomeCompleto": "Dra. Mariana Alves",
+    "nomeCurto": "Dra. Mariana Alves",
+    "nomeHeroLinha1": "Dra. Mariana",
+    "nomeHeroLinha2": "Alves",
     "registroOrgao": "CRO-SP",
     "registroNumero": "000000",
-    "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em odontologia estética.",
-    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes.",
-    "foto": "images/profissional.svg",
-    "fotoAlt": "Retrato da Dra. Nome Sobrenome — substitua pela foto da profissional"
+    "sobreLead": "A <strong translate=\"no\">Dra. Mariana Alves</strong> é cirurgiã-dentista com mais de 10 anos de experiência em odontologia estética e reabilitação do sorriso.",
+    "sobreTexto": "Cada tratamento começa com uma conversa e um planejamento individual: o objetivo é um resultado natural, que combine com o rosto e com a rotina de quem sorri.",
+    "foto": "assets/img/profissional.webp",
+    "fotoAlt": "Retrato da Dra. Mariana Alves, de jaleco branco, sorrindo"
   },
   "local": {
-    "regiao": "Sua região — Cidade",
-    "regiaoCurta": "Região, Cidade",
-    "areaServed": "Região, Cidade"
+    "regiao": "Moema — São Paulo",
+    "regiaoCurta": "Moema, São Paulo",
+    "areaServed": "Moema, São Paulo"
   },
   "contato": {
     "whatsapp": "5511999999999",
     "whatsappDisplay": "(11) 99999-9999",
-    "instagram": "usuario",
-    "instagramUrl": "https://www.instagram.com/usuario/"
+    "instagram": "",
+    "instagramUrl": ""
   },
   "site": {
-    "dominio": "https://seudominio.com.br/",
-    "titulo": "Dra. Nome Sobrenome | Odontologia estética",
-    "descricao": "Odontologia estética com atendimento personalizado. Agende sua avaliação pelo WhatsApp.",
-    "keywords": "odontologia estética, dentista, harmonização facial, lentes de porcelana",
-    "ogTitulo": "Dra. Nome Sobrenome | Odontologia estética",
-    "ogDescricao": "Atendimento personalizado em odontologia estética. Agende pelo WhatsApp.",
-    "ogImagem": "images/og-default.jpg",
-    "twitterTitulo": "Dra. Nome Sobrenome | Odontologia estética",
-    "twitterDescricao": "Atendimento personalizado em odontologia estética.",
-    "themeColor": "#fdf4f6",
+    "dominio": "https://lamplabs-dev.github.io/site-modelo-estetica/",
+    "titulo": "Dra. Mariana Alves | Odontologia estética em Moema",
+    "descricao": "Lentes de porcelana, clareamento e harmonização do sorriso em Moema, São Paulo. Planejamento individual e agendamento pelo WhatsApp.",
+    "descricaoCompartilhamento": "Odontologia estética com planejamento individual. Agende sua avaliação pelo WhatsApp.",
     "schemaType": "Dentist",
-    "schemaDescricao": "Dentista com foco em odontologia estética.",
+    "schemaDescricao": "Cirurgiã-dentista com foco em odontologia estética e reabilitação do sorriso.",
     "medicalSpecialty": "CosmeticDentistry"
+  },
+  "imagens": {
+    "compartilhamento": "assets/img/og.jpg",
+    "favicon": "assets/img/favicon.ico",
+    "appleIcon": "assets/img/icon.png"
   },
   "hero": {
     "titulo": "Sorrisos naturais, planejados em cada detalhe",
     "especialidade": "Odontologia estética",
-    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso.",
+    "lead": "Lentes, clareamento e harmonização com planejamento digital e um cuidado que começa na primeira conversa.",
     "destaques": [
       "Lentes de porcelana",
       "Clareamento",
@@ -51,40 +50,21 @@ window.__CLIENTE__ = {
     ]
   },
   "nav": [
-    {
-      "href": "#casos",
-      "label": "Casos"
-    },
-    {
-      "href": "#servicos",
-      "label": "Serviços"
-    },
-    {
-      "href": "#tecnica",
-      "label": "Destaque"
-    },
-    {
-      "href": "#sobre",
-      "label": "Sobre"
-    },
-    {
-      "href": "#faq",
-      "label": "Dúvidas"
-    },
-    {
-      "href": "#agendar",
-      "label": "Agendar",
-      "cta": true
-    }
+    { "href": "#casos", "label": "Casos" },
+    { "href": "#servicos", "label": "Serviços" },
+    { "href": "#tecnica", "label": "Planejamento" },
+    { "href": "#sobre", "label": "Sobre" },
+    { "href": "#faq", "label": "Dúvidas" },
+    { "href": "#agendar", "label": "Agendar", "cta": true }
   ],
   "casos": {
     "titulo": "Casos",
-    "intro": "Resultados reais de tratamentos. Arraste a barra para comparar o antes e o depois.",
+    "intro": "Resultados de tratamentos realizados no consultório. Arraste a barra para comparar o antes e o depois.",
     "proporcao": "2 / 1",
     "itens": [
       {
-        "antes": "images/caso-1-antes.webp",
-        "depois": "images/caso-1-depois.webp",
+        "antes": "assets/casos/caso-1-antes.webp",
+        "depois": "assets/casos/caso-1-depois.webp",
         "alt": "sorriso de paciente com lentes de porcelana",
         "label": "Lentes de porcelana",
         "nota": "Dentes alinhados, cor uniforme e formato harmônico",
@@ -92,8 +72,8 @@ window.__CLIENTE__ = {
         "height": 355
       },
       {
-        "antes": "images/caso-2-antes.webp",
-        "depois": "images/caso-2-depois.webp",
+        "antes": "assets/casos/caso-2-antes.webp",
+        "depois": "assets/casos/caso-2-depois.webp",
         "alt": "lábios de paciente com preenchimento labial",
         "label": "Preenchimento labial",
         "nota": "Mais volume e contorno definido, com aspecto natural",
@@ -106,39 +86,39 @@ window.__CLIENTE__ = {
     "titulo": "Serviços",
     "itens": [
       {
-        "titulo": "Serviço 1",
+        "titulo": "Lentes de porcelana",
         "icone": "dente",
-        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
-        "linkLabel": "Falar sobre este serviço",
-        "whatsappMsg": "Olá! Tenho interesse no serviço 1."
+        "texto": "Lâminas finas que corrigem cor, formato e pequenos desalinhamentos com desgaste mínimo. O desenho é planejado e aprovado antes de qualquer etapa.",
+        "linkLabel": "Falar sobre lentes",
+        "whatsappMsg": "Olá, Dra. Mariana! Tenho interesse em lentes de porcelana."
       },
       {
-        "titulo": "Serviço 2",
+        "titulo": "Clareamento dental",
+        "icone": "brilho",
+        "texto": "Clareamento de consultório, caseiro ou combinado, com acompanhamento para controlar a sensibilidade e manter o resultado.",
+        "linkLabel": "Falar sobre clareamento",
+        "whatsappMsg": "Olá, Dra. Mariana! Tenho interesse em clareamento dental."
+      },
+      {
+        "titulo": "Harmonização do sorriso",
         "icone": "sorriso",
-        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
-        "linkLabel": "Falar sobre este serviço",
-        "whatsappMsg": "Olá! Tenho interesse no serviço 2."
-      },
-      {
-        "titulo": "Serviço 3",
-        "icone": "escudo",
-        "texto": "Descreva o serviço, para quem é indicado e o diferencial do atendimento.",
-        "linkLabel": "Falar sobre este serviço",
-        "whatsappMsg": "Olá! Tenho interesse no serviço 3."
+        "texto": "Preenchimento labial e ajustes de contorno que equilibram lábios, gengiva e dentes, sempre respeitando as proporções do rosto.",
+        "linkLabel": "Falar sobre harmonização",
+        "whatsappMsg": "Olá, Dra. Mariana! Tenho interesse em harmonização do sorriso."
       }
     ]
   },
   "tecnica": {
-    "eyebrow": "Destaque",
-    "titulo": "Técnica ou diferencial",
-    "lead": "Resumo em uma frase do que diferencia o atendimento.",
-    "texto": "Texto de apoio curto. Explique o benefício sem promessas absolutas.",
+    "eyebrow": "Planejamento digital",
+    "titulo": "Veja o novo sorriso antes de começar",
+    "lead": "Fotos e escaneamento viram uma simulação do resultado, ajustada junto com você.",
+    "texto": "O planejamento digital orienta cada etapa do tratamento e ajuda a alinhar expectativas. O resultado final depende da avaliação clínica de cada caso.",
     "ctaLabel": "Tirar dúvidas no WhatsApp",
-    "whatsappMsg": "Olá! Quero saber mais sobre o diferencial do atendimento.",
+    "whatsappMsg": "Olá, Dra. Mariana! Quero saber mais sobre o planejamento digital do sorriso.",
     "midia": {
       "tipo": "foto",
-      "src": "",
-      "alt": ""
+      "src": "assets/img/tecnica.webp",
+      "alt": "Sorriso natural e harmônico após tratamento estético"
     },
     "visivel": true
   },
@@ -148,30 +128,34 @@ window.__CLIENTE__ = {
     "itens": [
       {
         "pergunta": "Como funciona a avaliação?",
-        "resposta": "Na avaliação presencial conversamos sobre o seu objetivo, analisamos o caso e alinhamos o plano de tratamento.",
+        "resposta": "Na avaliação presencial conversamos sobre o seu objetivo, analisamos o caso com fotos e exame clínico e apresentamos o plano de tratamento com prazos e valores.",
         "aberto": true
       },
       {
+        "pergunta": "As lentes de porcelana desgastam os dentes?",
+        "resposta": "Na maioria dos casos o preparo é mínimo ou nenhum. A indicação depende da posição e da cor dos dentes e é definida na avaliação."
+      },
+      {
         "pergunta": "Os resultados ficam naturais?",
-        "resposta": "O planejamento é individualizado, com foco em equilíbrio e naturalidade para o seu caso."
+        "resposta": "O planejamento é individualizado, com foco em equilíbrio e naturalidade para o seu rosto e o seu sorriso."
       },
       {
         "pergunta": "Como agendar?",
-        "resposta": "Informe o tratamento de interesse e combine o horário.",
+        "resposta": "Informe o tratamento de interesse e combine o melhor horário.",
         "incluirWhatsappNaResposta": true
       }
     ]
   },
   "agendamento": {
-    "titulo": "Agende pelo WhatsApp",
-    "texto": "O agendamento é feito diretamente. Conte o que você busca e tire as primeiras dúvidas.",
+    "titulo": "Agende sua avaliação",
+    "texto": "O agendamento é feito direto com a equipe da Dra. Mariana. Conte o que você busca e tire as primeiras dúvidas.",
     "passos": [
       "Envie uma mensagem",
       "Conte seu objetivo",
       "Combine a avaliação"
     ],
-    "nota": "Endereço e horário confirmados no contato.",
-    "whatsappMsg": "Olá! Gostaria de agendar uma avaliação.",
+    "nota": "Consultório em Moema, São Paulo. Endereço e horários confirmados no contato.",
+    "whatsappMsg": "Olá, Dra. Mariana! Gostaria de agendar uma avaliação.",
     "rodapeNota": "Agendamentos pelo WhatsApp. Endereço e horários confirmados no contato."
   }
 };

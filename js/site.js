@@ -59,32 +59,33 @@
 
   const applyHead = (c) => {
     const { site, profissional, contato, local } = c;
-    document.title = site.titulo;
+    const imagens = c.imagens || {};
+    const titulo = site.titulo || profissional.nomeCurto;
+    const descricaoShare = site.descricaoCompartilhamento || site.descricao;
+    const ogImage = absUrl(site.dominio, imagens.compartilhamento);
+
+    document.title = titulo;
     setMeta('meta[name="description"]', "content", site.descricao);
-    setMeta('meta[name="keywords"]', "content", site.keywords);
     setMeta('meta[name="author"]', "content", profissional.nomeCompleto);
-    setMeta('meta[name="theme-color"]', "content", site.themeColor || "#fdf4f6");
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", site.dominio);
 
-    setMeta('meta[property="og:title"]', "content", site.ogTitulo);
-    setMeta('meta[property="og:description"]', "content", site.ogDescricao);
+    setMeta('meta[property="og:title"]', "content", titulo);
+    setMeta('meta[property="og:description"]', "content", descricaoShare);
     setMeta('meta[property="og:url"]', "content", site.dominio);
-    setMeta('meta[property="og:image"]', "content", absUrl(site.dominio, site.ogImagem));
-    setMeta('meta[name="twitter:title"]', "content", site.twitterTitulo);
-    setMeta('meta[name="twitter:description"]', "content", site.twitterDescricao);
-    setMeta('meta[name="twitter:image"]', "content", absUrl(site.dominio, site.ogImagem));
+    setMeta('meta[property="og:site_name"]', "content", profissional.nomeCurto);
+    setMeta('meta[property="og:image"]', "content", ogImage);
+    setMeta('meta[property="og:image:alt"]', "content", profissional.nomeCurto);
+    setMeta('meta[name="twitter:title"]', "content", titulo);
+    setMeta('meta[name="twitter:description"]', "content", descricaoShare);
+    setMeta('meta[name="twitter:image"]', "content", ogImage);
+    setMeta('meta[name="twitter:image:alt"]', "content", profissional.nomeCurto);
 
-    const icon = document.querySelector('link[rel="icon"]');
-    if (icon) {
-      const initials = encodeURIComponent(profissional.iniciais || "??");
-      const fill = encodeURIComponent("#9c4a65");
-      const text = encodeURIComponent("#ffffff");
-      icon.setAttribute(
-        "href",
-        `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='${fill}'/><text x='50' y='66' text-anchor='middle' font-size='44' font-family='Georgia, serif' fill='${text}'>${initials}</text></svg>`
-      );
+    if (imagens.favicon) setMeta('link[rel="icon"][sizes="any"]', "href", imagens.favicon);
+    if (imagens.appleIcon) {
+      setMeta('link[rel="icon"][type="image/png"]', "href", imagens.appleIcon);
+      setMeta('link[rel="apple-touch-icon"]', "href", imagens.appleIcon);
     }
 
     const digits = contato.whatsapp.replace(/\D/g, "");
@@ -100,7 +101,7 @@
       alternateName: profissional.nomeCurto,
       description: site.schemaDescricao,
       url: site.dominio,
-      image: absUrl(site.dominio, site.ogImagem),
+      image: ogImage,
       telephone,
       sameAs: [contato.instagramUrl].filter(Boolean),
       identifier: {
