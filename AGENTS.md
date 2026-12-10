@@ -21,7 +21,7 @@ Os dados de demonstração são da Dra. Mariana Alves, profissional fictícia �
 4. Atualizar o bloco de meta tags do `index.html` com os mesmos valores do `cliente.js` (`og:image` com URL absoluta).
 5. Trocar o domínio em `robots.txt` e `sitemap.xml`.
 6. `node --check js/cliente.js`, abrir o site e seguir o checklist de `docs/CLIENTE.md`.
-7. Buscar "Mariana", "Alves", "Moema", "dramarianaalves", "lamplabs-dev.github.io" e "000000" no projeto: não deve sobrar nada além da documentação.
+7. Buscar "Mariana", "Alves", "Moema", "dramarianaalves", "lamplabs-dev.github.io/site-modelo" e "000000" no projeto: não deve sobrar nada além da documentação.
 
 ## Ao cadastrar ou alterar dados
 
