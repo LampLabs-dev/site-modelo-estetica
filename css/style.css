@@ -17,8 +17,8 @@
   --line: rgba(156, 74, 101, 0.16);
   --shadow: 58, 42, 49;
   --focus: #9c4a65;
-  --wa: #128c7e;
-  --wa-bright: #25d366;
+  --wa: #0f7a6e;
+  --wa-deep: #0b665c;
   --font-display: "Newsreader", Georgia, serif;
   --font-body: "Source Sans 3", "Segoe UI", sans-serif;
   --header-h: 4.1rem;
@@ -1075,15 +1075,20 @@ strong {
 }
 
 .booking .btn-primary {
-  background: var(--wa-bright);
-  border-color: var(--wa-bright);
-  color: #053b24;
+  background: var(--wa);
+  border-color: var(--wa);
+  color: var(--white);
+  box-shadow: 0 10px 24px -12px rgba(15, 122, 110, 0.6);
 }
 
 .booking .btn-primary:hover {
-  background: #1ebe57;
-  border-color: #1ebe57;
-  color: #042f1d;
+  background: var(--wa-deep);
+  border-color: var(--wa-deep);
+  color: var(--white);
+}
+
+.booking .btn-primary:focus-visible {
+  outline-color: var(--wa-deep);
 }
 
 .booking-aside {
@@ -1185,19 +1190,19 @@ strong {
   border-radius: 50%;
   background: var(--wa);
   color: white;
-  box-shadow: 0 8px 24px rgba(18, 140, 126, 0.35);
+  box-shadow: 0 8px 24px rgba(15, 122, 110, 0.35);
   text-decoration: none;
   transition: transform 0.2s var(--ease), background 0.2s var(--ease);
 }
 
 .whatsapp-float:hover {
   transform: translateY(-2px);
-  background: #0f7a6e;
+  background: var(--wa-deep);
   color: white;
 }
 
 .whatsapp-float:focus-visible {
-  outline-color: #0f7a6e;
+  outline-color: var(--wa-deep);
   outline-offset: 4px;
 }
 
