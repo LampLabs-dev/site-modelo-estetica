@@ -21,10 +21,12 @@ window.__CLIENTE__ = {
   },
   "contato": {
     "whatsapp": "5511999999999",
-    "whatsappDisplay": "(11) 99999-9999",
-    "instagram": "",
-    "instagramUrl": ""
+    "whatsappDisplay": "(11) 99999-9999"
   },
+  "redes": [
+    { "id": "instagram", "usuario": "dramarianaalves.demo" },
+    { "id": "tiktok", "usuario": "dramarianaalves.demo" }
+  ],
   "site": {
     "dominio": "https://lamplabs-dev.github.io/site-modelo-estetica/",
     "titulo": "Dra. Mariana Alves | Odontologia estética em Moema",

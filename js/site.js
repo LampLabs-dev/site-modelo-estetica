@@ -14,6 +14,7 @@
     local: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     instagram:
       '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+    tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/>',
     setas: '<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>',
     midia:
       '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3M7 15l2.5-3 2 2 1.5-2 2 3"/>',
@@ -39,6 +40,28 @@
     if (!mensagem) return base;
     return `${base}?text=${encodeURIComponent(mensagem)}`;
   };
+
+  const REDES = {
+    instagram: { label: "Instagram", url: (u) => `https://www.instagram.com/${u}/` },
+    tiktok: { label: "TikTok", url: (u) => `https://www.tiktok.com/@${u}` },
+  };
+
+  const getRedes = (c) =>
+    (c.redes || [])
+      .filter((r) => REDES[r.id])
+      .map((r) => {
+        const usuario = (r.usuario || "").replace(/^@/, "");
+        return {
+          id: r.id,
+          label: REDES[r.id].label,
+          usuario,
+          url: r.url || (usuario ? REDES[r.id].url(usuario) : ""),
+        };
+      })
+      .filter((r) => r.url);
+
+  const redeLink = (rede, content, className = "") =>
+    `<a href="${rede.url}"${className ? ` class="${className}"` : ""} target="_blank" rel="noopener noreferrer" translate="no">${content}</a>`;
 
   const registroLabel = (c) => {
     const { registroOrgao, registroNumero } = c.profissional;
@@ -103,7 +126,7 @@
       url: site.dominio,
       image: ogImage,
       telephone,
-      sameAs: [contato.instagramUrl].filter(Boolean),
+      sameAs: getRedes(c).map((r) => r.url),
       identifier: {
         "@type": "PropertyValue",
         name: profissional.registroOrgao,
@@ -365,14 +388,20 @@
     const atendimento = document.querySelector("[data-bind='sobre-atendimento']");
     if (atendimento) atendimento.innerHTML = c.local.regiaoCurta.replace("São Paulo", "São&nbsp;Paulo");
 
-    const ig = document.querySelector("[data-bind='sobre-instagram']");
-    if (ig) {
-      const temInstagram = Boolean(c.contato.instagramUrl && c.contato.instagram);
-      ig.closest("div").hidden = !temInstagram;
-      if (temInstagram) {
-        ig.href = c.contato.instagramUrl;
-        ig.textContent = `@${c.contato.instagram}`;
-      }
+    const meta = document.querySelector("[data-bind='sobre-meta']");
+    if (meta) {
+      meta.insertAdjacentHTML(
+        "beforeend",
+        getRedes(c)
+          .map(
+            (rede) => `
+          <div>
+            <dt>${icon(rede.id)}${rede.label}</dt>
+            <dd>${redeLink(rede, rede.usuario ? `@${rede.usuario}` : rede.label)}</dd>
+          </div>`
+          )
+          .join("")
+      );
     }
   };
 
@@ -448,10 +477,13 @@
     const wa = document.querySelector("[data-bind='footer-whatsapp']");
     if (wa) wa.href = waLink(c.contato.whatsapp);
 
-    const ig = document.querySelector("[data-bind='footer-instagram']");
-    if (ig) {
-      ig.hidden = !c.contato.instagramUrl;
-      if (c.contato.instagramUrl) ig.href = c.contato.instagramUrl;
+    if (wa) {
+      wa.insertAdjacentHTML(
+        "afterend",
+        getRedes(c)
+          .map((rede) => redeLink(rede, `${icon(rede.id)}${rede.label}`))
+          .join("")
+      );
     }
 
     const note = document.querySelector("[data-bind='footer-note']");

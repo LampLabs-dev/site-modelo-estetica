@@ -25,10 +25,15 @@ window.__CLIENTE__ = {
   },
   "contato": {
     "whatsapp": "5511999999999",
-    "whatsappDisplay": "(11) 99999-9999",
-    "instagram": "usuario",                    // sem @. Vazio = some da seção Sobre
-    "instagramUrl": "https://www.instagram.com/usuario/"
+    "whatsappDisplay": "(11) 99999-9999"
   },
+  // ids aceitos: instagram, tiktok. Ordem da lista = ordem na seção Sobre e no rodapé.
+  // "usuario" sem @ já monta o link; "url" só se o endereço for diferente do padrão.
+  // Rede sem usuário (ou fora da lista) não aparece.
+  "redes": [
+    { "id": "instagram", "usuario": "usuario" },
+    { "id": "tiktok", "usuario": "usuario" }
+  ],
   "site": {
     "dominio": "https://seudominio.com.br/",   // URL final, com "/" no fim
     "titulo": "Dra. Nome Sobrenome | Odontologia estética",

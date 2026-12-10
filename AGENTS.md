@@ -21,13 +21,14 @@ Os dados de demonstração são da Dra. Mariana Alves, profissional fictícia �
 4. Atualizar o bloco de meta tags do `index.html` com os mesmos valores do `cliente.js` (`og:image` com URL absoluta).
 5. Trocar o domínio em `robots.txt` e `sitemap.xml`.
 6. `node --check js/cliente.js`, abrir o site e seguir o checklist de `docs/CLIENTE.md`.
-7. Buscar "Mariana", "Alves", "Moema", "lamplabs-dev.github.io" e "000000" no projeto: não deve sobrar nada além da documentação.
+7. Buscar "Mariana", "Alves", "Moema", "dramarianaalves", "lamplabs-dev.github.io" e "000000" no projeto: não deve sobrar nada além da documentação.
 
 ## Ao cadastrar ou alterar dados
 
 - Dados do cliente ficam em `js/cliente.js`, `assets/` e nos pontos duplicados acima. Não coloque dados em `css/` nem nos outros JS.
 - Ao mudar `site.*`, `profissional.nomeCurto`, `profissional.nomeCompleto` ou `imagens.compartilhamento`, atualize também o bloco de meta tags do `index.html`.
 - Caminhos relativos sem `/` inicial. WhatsApp só com dígitos, com DDI e DDD.
+- Redes sociais em `redes` (`instagram`, `tiktok`) só com o `usuario` sem `@`; o link é montado pelo `site.js`. Rede nova: adicionar em `REDES` e em `ICONS` no `site.js` e documentar em `docs/CLIENTE.md`.
 - Não invente registro profissional, resultados, links ou depoimentos: deixe vazio o que o cliente não informou ou esconda a seção.
 - Textos de saúde: sem promessas absolutas de resultado (regras dos conselhos profissionais).
 - Depois de editar, rode `node --check js/cliente.js` para pegar erro de sintaxe.

@@ -11,6 +11,7 @@ Este documento descreve cada campo, o que ele controla na página e o que aconte
 - [`profissional`](#profissional)
 - [`local`](#local)
 - [`contato`](#contato)
+- [`redes`](#redes)
 - [`site`](#site)
 - [`imagens`](#imagens)
 - [`hero`](#hero)
@@ -71,8 +72,27 @@ Este documento descreve cada campo, o que ele controla na página e o que aconte
 |-------|:-----------:|---------|
 | `whatsapp` | sim | Só dígitos. Gera todos os links `wa.me` do site e o telefone do schema |
 | `whatsappDisplay` | sim | Número formatado para exibição: `(11) 99999-9999` |
-| `instagram` | não | Usuário sem `@`. Vazio = some da seção Sobre |
-| `instagramUrl` | não | Link do perfil. Vazio = some do rodapé e do schema (`sameAs`) |
+
+---
+
+## `redes`
+
+```js
+"redes": [
+  { "id": "instagram", "usuario": "dra.fulana" },
+  { "id": "tiktok", "usuario": "dra.fulana" }
+]
+```
+
+| Campo | Detalhe |
+|-------|---------|
+| `id` | `instagram` ou `tiktok`. Outros são ignorados |
+| `usuario` | Sem `@`. Monta o link sozinho (`instagram.com/usuario/`, `tiktok.com/@usuario`) e aparece como `@usuario` na seção Sobre |
+| `url` | Opcional. Só quando o link for diferente do padrão |
+
+- Cada rede aparece na seção **Sobre** (com o `@usuario`), no **rodapé** (ícone + nome) e no schema (`sameAs`, que ajuda o Google a ligar os perfis à profissional).
+- A ordem da lista é a ordem na tela.
+- Rede sem `usuario` nem `url`, ou `"redes": []`, não aparece em lugar nenhum.
 
 ---
 
@@ -291,7 +311,8 @@ As cores ficam nas variáveis de `:root` no topo de `css/style.css` (`--rose`, `
 
 ## Checklist de entrega
 
-- [ ] `profissional`, `local`, `contato` e `site` preenchidos; nenhum dado da demo (Dra. Mariana Alves, Moema, “000000”) sobrando
+- [ ] `profissional`, `local`, `contato`, `redes` e `site` preenchidos; nenhum dado da demo (Dra. Mariana Alves, Moema, “000000”, “dramarianaalves.demo”) sobrando
+- [ ] Links de Instagram e TikTok abertos e conferidos
 - [ ] Registro profissional conferido com o cliente
 - [ ] `site.dominio` com a URL final
 - [ ] Foto, casos e imagem de compartilhamento trocados; `favicon.ico` e `icon.png` com a identidade do cliente
