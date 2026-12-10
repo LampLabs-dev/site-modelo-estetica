@@ -15,6 +15,8 @@
     instagram:
       '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
     setas: '<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>',
+    midia:
+      '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3M7 15l2.5-3 2 2 1.5-2 2 3"/>',
   };
 
   const FILLED_ICONS = {
@@ -61,7 +63,7 @@
     setMeta('meta[name="description"]', "content", site.descricao);
     setMeta('meta[name="keywords"]', "content", site.keywords);
     setMeta('meta[name="author"]', "content", profissional.nomeCompleto);
-    setMeta('meta[name="theme-color"]', "content", site.themeColor || "#f3f0ec");
+    setMeta('meta[name="theme-color"]', "content", site.themeColor || "#fdf4f6");
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", site.dominio);
@@ -77,8 +79,8 @@
     const icon = document.querySelector('link[rel="icon"]');
     if (icon) {
       const initials = encodeURIComponent(profissional.iniciais || "??");
-      const fill = encodeURIComponent("#231f20");
-      const text = encodeURIComponent("#f3f0ec");
+      const fill = encodeURIComponent("#9c4a65");
+      const text = encodeURIComponent("#ffffff");
       icon.setAttribute(
         "href",
         `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='${fill}'/><text x='50' y='66' text-anchor='middle' font-size='44' font-family='Georgia, serif' fill='${text}'>${initials}</text></svg>`
@@ -144,26 +146,55 @@
   const applyHero = (c) => {
     const meta = document.querySelector("[data-bind='hero-meta']");
     if (meta) {
-      meta.innerHTML = `
-        <span translate="no">${registroLabel(c)}</span>
+      const regiao = c.local.regiao.replace("São Paulo", "São&nbsp;Paulo");
+      meta.innerHTML = c.hero.especialidade
+        ? `
+        <span>${c.hero.especialidade}</span>
         <span class="hero-meta-sep" aria-hidden="true"></span>
-        ${c.local.regiao.replace("São Paulo", "São&nbsp;Paulo")}
-      `;
+        ${regiao}
+      `
+        : regiao;
     }
 
-    const brand = document.querySelector("[data-bind='hero-brand']");
-    if (brand) {
-      brand.innerHTML = `
-        <span class="hero-brand-line">${c.profissional.nomeHeroLinha1}</span>
-        <span class="hero-brand-line">${c.profissional.nomeHeroLinha2}</span>
-      `;
+    const title = document.querySelector("[data-bind='hero-title']");
+    if (title) {
+      if (c.hero.titulo) {
+        title.textContent = c.hero.titulo;
+      } else {
+        title.classList.add("hero-title--nome");
+        title.setAttribute("translate", "no");
+        title.innerHTML = `
+          <span class="hero-title-line">${c.profissional.nomeHeroLinha1}</span>
+          <span class="hero-title-line">${c.profissional.nomeHeroLinha2}</span>
+        `;
+      }
     }
-
-    const specialty = document.querySelector("[data-bind='hero-specialty']");
-    if (specialty) specialty.textContent = c.hero.especialidade;
 
     const lead = document.querySelector("[data-bind='hero-lead']");
     if (lead) lead.textContent = c.hero.lead;
+
+    const destaques = document.querySelector("[data-bind='hero-destaques']");
+    if (destaques) {
+      const itens = c.hero.destaques || [];
+      destaques.hidden = !itens.length;
+      destaques.innerHTML = itens.map((d) => `<li>${d}</li>`).join("");
+    }
+
+    const inner = document.querySelector("[data-bind='hero-inner']");
+    const portrait = document.querySelector("[data-bind='hero-portrait']");
+    if (portrait) {
+      const foto = c.profissional.foto;
+      portrait.hidden = !foto;
+      inner?.classList.toggle("hero-inner--solo", !foto);
+      if (foto) {
+        const img = portrait.querySelector("[data-bind='hero-foto']");
+        img.src = foto;
+        img.alt = c.profissional.fotoAlt || `Retrato de ${c.profissional.nomeCurto}`;
+        portrait.querySelector("[data-bind='hero-card-name']").textContent = c.profissional.nomeCurto;
+        portrait.querySelector("[data-bind='hero-card-reg']").innerHTML =
+          `${icon("registro")}<span>${registroLabel(c)}</span>`;
+      }
+    }
 
     const primary = document.querySelector("[data-bind='hero-cta-primary']");
     if (primary) {
@@ -189,6 +220,8 @@
 
     const grid = section.querySelector("[data-bind='casos-grid']");
     if (!grid) return;
+
+    if (c.casos.proporcao) grid.style.setProperty("--case-ratio", c.casos.proporcao);
 
     const caseImg = (src, alt, item, extraClass = "") => `
         <img
@@ -292,6 +325,29 @@
     if (cta) {
       cta.href = waLink(c.contato.whatsapp, c.tecnica.whatsappMsg);
       cta.textContent = c.tecnica.ctaLabel;
+    }
+
+    const media = section.querySelector("[data-bind='tecnica-midia']");
+    if (media) {
+      const midia = c.tecnica.midia;
+      media.hidden = !midia;
+      section.querySelector(".technique-panel")?.classList.toggle("technique-panel--solo", !midia);
+      media.classList.toggle("technique-media--empty", !midia?.src);
+      if (!midia) {
+        media.innerHTML = "";
+      } else if (!midia.src) {
+        media.innerHTML = `
+          <div class="media-placeholder">
+            ${icon("midia", "icon media-placeholder-icon")}
+            <span class="media-placeholder-title">Foto ou vídeo</span>
+            <span class="media-placeholder-hint">Mostre a técnica, o consultório ou o atendimento</span>
+          </div>`;
+      } else if (midia.tipo === "video") {
+        media.innerHTML = `
+          <video src="${midia.src}" ${midia.poster ? `poster="${midia.poster}"` : ""} autoplay muted loop playsinline preload="metadata" aria-label="${midia.alt || ""}"></video>`;
+      } else {
+        media.innerHTML = `<img src="${midia.src}" alt="${midia.alt || ""}" loading="lazy" decoding="async" />`;
+      }
     }
   };
 
@@ -450,7 +506,7 @@
       const banner = document.createElement("div");
       banner.setAttribute("role", "alert");
       banner.style.cssText =
-        "position:fixed;inset:auto 1rem 1rem;z-index:9999;background:#7a3b47;color:#fff;padding:0.85rem 1rem;border-radius:0.6rem;font:500 0.95rem/1.4 system-ui,sans-serif;max-width:28rem;";
+        "position:fixed;inset:auto 1rem 1rem;z-index:9999;background:#9c4a65;color:#fff;padding:0.85rem 1rem;border-radius:0.6rem;font:500 0.95rem/1.4 system-ui,sans-serif;max-width:28rem;";
       banner.textContent =
         "Não foi possível carregar os dados da clínica. Confira se js/cliente.js existe e não tem erro de digitação.";
       document.body.appendChild(banner);

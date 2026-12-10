@@ -10,7 +10,9 @@ window.__CLIENTE__ = {
     "registroOrgao": "CRO-SP",
     "registroNumero": "000000",
     "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em odontologia estética.",
-    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes."
+    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes.",
+    "foto": "images/profissional.svg",
+    "fotoAlt": "Retrato da Dra. Nome Sobrenome — substitua pela foto da profissional"
   },
   "local": {
     "regiao": "Sua região — Cidade",
@@ -33,14 +35,20 @@ window.__CLIENTE__ = {
     "ogImagem": "images/og-default.jpg",
     "twitterTitulo": "Dra. Nome Sobrenome | Odontologia estética",
     "twitterDescricao": "Atendimento personalizado em odontologia estética.",
-    "themeColor": "#f3f0ec",
+    "themeColor": "#fdf4f6",
     "schemaType": "Dentist",
     "schemaDescricao": "Dentista com foco em odontologia estética.",
     "medicalSpecialty": "CosmeticDentistry"
   },
   "hero": {
+    "titulo": "Sorrisos naturais, planejados em cada detalhe",
     "especialidade": "Odontologia estética",
-    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso."
+    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso.",
+    "destaques": [
+      "Lentes de porcelana",
+      "Clareamento",
+      "Harmonização do sorriso"
+    ]
   },
   "nav": [
     {
@@ -72,24 +80,25 @@ window.__CLIENTE__ = {
   "casos": {
     "titulo": "Casos",
     "intro": "Resultados reais de tratamentos. Arraste a barra para comparar o antes e o depois.",
+    "proporcao": "2 / 1",
     "itens": [
       {
-        "antes": "images/caso-1-antes.svg",
-        "depois": "images/caso-1-depois.svg",
-        "alt": "Caso clínico 1 — substitua estas imagens",
-        "label": "Tratamento 1",
-        "nota": "Descreva o resultado em uma linha",
-        "width": 1600,
-        "height": 1600
+        "antes": "images/caso-1-antes.webp",
+        "depois": "images/caso-1-depois.webp",
+        "alt": "sorriso de paciente com lentes de porcelana",
+        "label": "Lentes de porcelana",
+        "nota": "Dentes alinhados, cor uniforme e formato harmônico",
+        "width": 510,
+        "height": 355
       },
       {
-        "antes": "images/caso-2-antes.svg",
-        "depois": "images/caso-2-depois.svg",
-        "alt": "Caso clínico 2 — substitua estas imagens",
-        "label": "Tratamento 2",
-        "nota": "Descreva o resultado em uma linha",
-        "width": 1600,
-        "height": 1600
+        "antes": "images/caso-2-antes.webp",
+        "depois": "images/caso-2-depois.webp",
+        "alt": "lábios de paciente com preenchimento labial",
+        "label": "Preenchimento labial",
+        "nota": "Mais volume e contorno definido, com aspecto natural",
+        "width": 996,
+        "height": 440
       }
     ]
   },
@@ -126,6 +135,11 @@ window.__CLIENTE__ = {
     "texto": "Texto de apoio curto. Explique o benefício sem promessas absolutas.",
     "ctaLabel": "Tirar dúvidas no WhatsApp",
     "whatsappMsg": "Olá! Quero saber mais sobre o diferencial do atendimento.",
+    "midia": {
+      "tipo": "foto",
+      "src": "",
+      "alt": ""
+    },
     "visivel": true
   },
   "faq": {

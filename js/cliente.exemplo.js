@@ -10,7 +10,9 @@ window.__CLIENTE__ = {
     "registroOrgao": "CRO-SP",
     "registroNumero": "000000",
     "sobreLead": "A <strong translate=\"no\">Dra. Nome Completo</strong> é dentista com foco em odontologia estética.",
-    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes."
+    "sobreTexto": "Atendimento com precisão técnica e atenção aos detalhes.",
+    "foto": "images/profissional.svg",
+    "fotoAlt": "Retrato da Dra. Nome Sobrenome — substitua pela foto da profissional"
   },
   "local": {
     "regiao": "Sua região — Cidade",
@@ -33,14 +35,20 @@ window.__CLIENTE__ = {
     "ogImagem": "images/og-default.jpg",
     "twitterTitulo": "Dra. Nome Sobrenome | Odontologia estética",
     "twitterDescricao": "Atendimento personalizado em odontologia estética.",
-    "themeColor": "#f3f0ec",
+    "themeColor": "#fdf4f6",
     "schemaType": "Dentist",
     "schemaDescricao": "Dentista com foco em odontologia estética.",
     "medicalSpecialty": "CosmeticDentistry"
   },
   "hero": {
+    "titulo": "Sorrisos naturais, planejados em cada detalhe",
     "especialidade": "Odontologia estética",
-    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso."
+    "lead": "Cuidado técnico e acolhedor para realçar o seu sorriso.",
+    "destaques": [
+      "Lentes de porcelana",
+      "Clareamento",
+      "Harmonização do sorriso"
+    ]
   },
   "nav": [
     {
@@ -126,6 +134,11 @@ window.__CLIENTE__ = {
     "texto": "Texto de apoio curto. Explique o benefício sem promessas absolutas.",
     "ctaLabel": "Tirar dúvidas no WhatsApp",
     "whatsappMsg": "Olá! Quero saber mais sobre o diferencial do atendimento.",
+    "midia": {
+      "tipo": "foto",
+      "src": "",
+      "alt": ""
+    },
     "visivel": true
   },
   "faq": {
