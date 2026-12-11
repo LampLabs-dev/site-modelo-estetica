@@ -57,6 +57,7 @@ window.__CLIENTE__ = {
     { "href": "#tecnica", "label": "Planejamento" },
     { "href": "#sobre", "label": "Sobre" },
     { "href": "#faq", "label": "Dúvidas" },
+    { "href": "#consultorio", "label": "Consultório" },
     { "href": "#agendar", "label": "Agendar", "cta": true }
   ],
   "casos": {
@@ -148,6 +149,48 @@ window.__CLIENTE__ = {
       }
     ]
   },
+  "consultorio": {
+    "titulo": "O consultório",
+    "intro": "Um espaço reservado e tranquilo em Moema, pensado para você se sentir à vontade do início ao fim.",
+    "endereco": {
+      "rua": "Av. Moema, 000 · sala 00",
+      "bairro": "Moema",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "cep": ""
+    },
+    "mapaBusca": "Avenida Moema, Moema, São Paulo - SP",
+    "referencia": "A poucos minutos a pé do Metrô Moema (Linha 5-Lilás).",
+    "horarios": [
+      { "dias": "Segunda a sexta", "horas": "9h às 19h" },
+      { "dias": "Sábado", "horas": "9h às 13h" }
+    ],
+    "estacionamento": "Estacionamento conveniado no prédio.",
+    "fotos": [
+      {
+        "src": "assets/img/espaco-consultorio.webp",
+        "alt": "Sala de atendimento com cadeira odontológica rosa clara e janela ampla",
+        "legenda": "Sala de atendimento",
+        "width": 720,
+        "height": 960
+      },
+      {
+        "src": "assets/img/espaco-recepcao.webp",
+        "alt": "Recepção com balcão de madeira clara, luminárias douradas e plantas",
+        "legenda": "Recepção",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "src": "assets/img/espaco-espera.webp",
+        "alt": "Poltrona clara ao lado de uma mesa com flores secas, na sala de espera",
+        "legenda": "Sala de espera",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "visivel": true
+  },
   "agendamento": {
     "titulo": "Agende sua avaliação",
     "texto": "O agendamento é feito direto com a equipe da Dra. Mariana. Conte o que você busca e tire as primeiras dúvidas.",
@@ -156,8 +199,8 @@ window.__CLIENTE__ = {
       "Conte seu objetivo",
       "Combine a avaliação"
     ],
-    "nota": "Consultório em Moema, São Paulo. Endereço e horários confirmados no contato.",
+    "nota": "Consultório em Moema, perto do Metrô Moema.",
     "whatsappMsg": "Olá, Dra. Mariana! Gostaria de agendar uma avaliação.",
-    "rodapeNota": "Agendamentos pelo WhatsApp. Endereço e horários confirmados no contato."
+    "rodapeNota": "Agendamentos pelo WhatsApp."
   }
 };

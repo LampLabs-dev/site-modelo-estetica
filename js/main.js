@@ -39,7 +39,7 @@
     nav.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (!link) return;
-      if (window.matchMedia("(max-width: 720px)").matches) closeNav();
+      if (window.matchMedia("(max-width: 900px)").matches) closeNav();
     });
 
     document.addEventListener("keydown", (event) => {
@@ -156,9 +156,29 @@
     sections.forEach((section) => spy.observe(section));
   };
 
+  /* Mapa do Google só carrega no clique: até lá a página não chama o Google. */
+  const setupMap = () => {
+    document.querySelectorAll(".map-facade").forEach((facade) => {
+      const button = facade.querySelector(".map-load");
+      if (!button) return;
+      button.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = facade.dataset.mapSrc;
+        iframe.title = facade.dataset.mapTitle || "Mapa";
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.allowFullscreen = true;
+        facade.replaceChildren(iframe);
+        facade.classList.add("is-loaded");
+        iframe.focus();
+      });
+    });
+  };
+
   const onSiteReady = () => {
     setupFaq();
     setupCompare();
+    setupMap();
     setupScrollSpy();
   };
 

@@ -61,6 +61,7 @@ window.__CLIENTE__ = {
     { "href": "#tecnica", "label": "Destaque" },
     { "href": "#sobre", "label": "Sobre" },
     { "href": "#faq", "label": "Dúvidas" },
+    { "href": "#consultorio", "label": "Consultório" },
     { "href": "#agendar", "label": "Agendar", "cta": true }
   ],
   // "itens": [] esconde a seção (tire também "#casos" do nav).
@@ -125,6 +126,29 @@ window.__CLIENTE__ = {
         "incluirWhatsappNaResposta": true      // começa com "Pelo WhatsApp (11) 9…"
       }
     ]
+  },
+  // "visivel": false esconde a seção (tire também "#consultorio" do nav).
+  // "rua" vazia = mostra só bairro e cidade, sem mapa (quem atende em casa).
+  "consultorio": {
+    "titulo": "O consultório",
+    "intro": "Frase curta sobre o espaço.",
+    "endereco": {
+      "rua": "",                               // "Av. Exemplo, 123 · sala 4"
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "cep": ""                                // opcional
+    },
+    "mapaBusca": "",                           // opcional: nome no Google Maps; vazio = usa o endereço
+    "referencia": "",                          // opcional: "A 5 minutos do metrô"
+    "horarios": [
+      { "dias": "Segunda a sexta", "horas": "9h às 18h" }
+    ],
+    "estacionamento": "",                      // opcional
+    "fotos": [                                 // até 3; [] esconde a galeria
+      { "src": "assets/img/espaco-1.webp", "alt": "", "legenda": "Recepção", "width": 800, "height": 600 }
+    ],
+    "visivel": true
   },
   "agendamento": {
     "titulo": "Agende pelo WhatsApp",

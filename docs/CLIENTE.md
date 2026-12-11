@@ -20,6 +20,7 @@ Este documento descreve cada campo, o que ele controla na página e o que aconte
 - [`servicos`](#servicos)
 - [`tecnica`](#tecnica)
 - [`faq`](#faq)
+- [`consultorio`](#consultorio)
 - [`agendamento`](#agendamento)
 - [Fora do `cliente.js`](#fora-do-clientejs)
 - [Receitas](#receitas)
@@ -220,6 +221,40 @@ Seção escura de destaque (técnica, equipamento ou diferencial).
 
 ---
 
+## `consultorio`
+
+Seção “O consultório”, entre as dúvidas e o agendamento: fotos do espaço, endereço, horários e mapa.
+
+```js
+"consultorio": {
+  "titulo": "O consultório",
+  "intro": "Frase curta sobre o espaço.",
+  "endereco": { "rua": "Av. Exemplo, 123 · sala 4", "bairro": "Moema", "cidade": "São Paulo", "uf": "SP", "cep": "04077-000" },
+  "mapaBusca": "",
+  "referencia": "A 5 minutos do Metrô Moema.",
+  "horarios": [{ "dias": "Segunda a sexta", "horas": "9h às 19h" }],
+  "estacionamento": "Estacionamento no prédio.",
+  "fotos": [{ "src": "assets/img/espaco-1.webp", "alt": "…", "legenda": "Recepção", "width": 800, "height": 600 }],
+  "visivel": true
+}
+```
+
+| Campo | Detalhe |
+|-------|---------|
+| `visivel` | `false` esconde a seção (tire também `#consultorio` do `nav`) |
+| `titulo` / `intro` | Cabeçalho. Ex.: “O estúdio”, “Onde atendo” |
+| `endereco.rua` | Rua, número e sala. **Vazio** = mostra só bairro e cidade, sem mapa e sem “Como chegar” (quem atende em casa ou não quer expor o endereço) |
+| `endereco.bairro` / `cidade` / `uf` / `cep` | `cep` é opcional. Também vão para o Google (schema `PostalAddress`) |
+| `mapaBusca` | Opcional. O que o Google Maps procura; vazio = monta a partir do endereço. Use o nome da clínica como aparece no Google Maps quando ela tiver perfil lá |
+| `referencia` | Opcional. Metrô, ponto de referência, andar |
+| `horarios` | Opcional. Lista de `{ "dias", "horas" }` |
+| `estacionamento` | Opcional |
+| `fotos` | Até 3 fotos do espaço (recepção, sala, espera). `[]` esconde a galeria. No celular viram um carrossel |
+
+O mapa do Google **só carrega quando o visitante toca em “Ver no mapa”**: até lá a página não faz nenhuma chamada ao Google (mais leve e sem rastreamento). O botão “Como chegar” abre a rota no Google Maps (ou no app, no celular).
+
+---
+
 ## `agendamento`
 
 | Campo | Onde aparece |
@@ -274,6 +309,7 @@ Nunca suba a foto original (do celular ou da câmera): redimensione e comprima a
 | Foto da profissional | `assets/img/profissional.webp` | 800×1000 (4:5) | 150 KB |
 | Foto do destaque (`tecnica.midia`) | `assets/img/tecnica.webp` | 800×1000 (4:5); no celular vira 4:3, então deixe o assunto no centro | 150 KB |
 | Casos (antes e depois) | `assets/casos/*.webp` | Até 1600 px de largura | 100 KB cada |
+| Fotos do espaço (`consultorio.fotos`) | `assets/img/espaco-*.webp` | 800×600 (4:3) ou 720×960 (retrato); o recorte é automático, deixe o assunto no centro | 100 KB cada |
 | Compartilhamento | `assets/img/og.jpg` | 1200×630 | 200 KB |
 | Favicon | `assets/img/favicon.ico` | 16, 32 e 48 px | 20 KB |
 | Ícone | `assets/img/icon.png` | 512×512 | 100 KB |
@@ -301,7 +337,8 @@ Depois, confira `width` e `height` do caso em `casos.itens` com o tamanho final 
 
 - Casos: `"casos": { ..., "itens": [] }`.
 - Destaque: `"tecnica": { ..., "visivel": false }`.
-- Em ambos, tire o link correspondente de `nav`.
+- Consultório: `"consultorio": { ..., "visivel": false }`.
+- Em todos, tire o link correspondente de `nav`.
 
 ### Trocar a cor do site
 
@@ -313,6 +350,7 @@ As cores ficam nas variáveis de `:root` no topo de `css/style.css` (`--rose`, `
 
 - [ ] `profissional`, `local`, `contato`, `redes` e `site` preenchidos; nenhum dado da demo (Dra. Mariana Alves, Moema, “000000”, “dramarianaalves.demo”) sobrando
 - [ ] Links de Instagram e TikTok abertos e conferidos
+- [ ] Endereço, horários e fotos do consultório conferidos; “Ver no mapa” e “Como chegar” apontam para o lugar certo
 - [ ] Registro profissional conferido com o cliente
 - [ ] `site.dominio` com a URL final
 - [ ] Foto, casos e imagem de compartilhamento trocados; `favicon.ico` e `icon.png` com a identidade do cliente
@@ -332,7 +370,8 @@ As cores ficam nas variáveis de `:root` no topo de `css/style.css` (`--rose`, `
 |---------|----------------|
 | Aviso “Não foi possível carregar os dados da clínica” | Erro de sintaxe em `js/cliente.js` (vírgula ou aspas faltando). Abra o console do navegador (F12) para ver a linha |
 | Página em branco abaixo do topo | Mesmo caso acima — o conteúdo só aparece depois que o `cliente.js` é lido |
-| Uma seção não aparece | `casos.itens` vazio ou `tecnica.visivel: false` |
+| Uma seção não aparece | `casos.itens` vazio, `tecnica.visivel: false` ou `consultorio.visivel: false` |
+| Mapa sem pino ou no lugar errado | `consultorio.mapaBusca` vago; use o nome da clínica no Google Maps ou o endereço completo |
 | Imagem quebrada | Caminho errado ou com `/` no início; nome do arquivo com maiúscula diferente (o servidor diferencia) |
 | Comparador “desalinhado” | Antes e depois com tamanhos ou enquadramentos diferentes |
 | WhatsApp abre número errado | `contato.whatsapp` com espaços, traços ou sem o `55` |

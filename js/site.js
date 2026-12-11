@@ -12,6 +12,10 @@
     calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     registro: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-2.5 5 2.5-1.5-7"/>',
     local: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    rota: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
+    carro:
+      '<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5.5A2 2 0 0 1 7.9 6h8.2a2 2 0 0 1 1.9 1.5L20 13v4H4z"/><path d="M7.5 13.5h.01M16.5 13.5h.01"/>',
     instagram:
       '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
     tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/>',
@@ -62,6 +66,23 @@
 
   const redeLink = (rede, content, className = "") =>
     `<a href="${rede.url}"${className ? ` class="${className}"` : ""} target="_blank" rel="noopener noreferrer" translate="no">${content}</a>`;
+
+  const getEndereco = (c) => {
+    const cons = c.consultorio;
+    if (!cons || cons.visivel === false) return null;
+    const end = cons.endereco || {};
+    return {
+      ...end,
+      regiao: [[end.bairro, end.cidade].filter(Boolean).join(", "), end.uf].filter(Boolean).join(" — "),
+      busca: cons.mapaBusca || [end.rua, end.bairro, end.cidade, end.uf].filter(Boolean).join(", "),
+    };
+  };
+
+  const mapsUrl = {
+    rota: (busca) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(busca)}`,
+    busca: (busca) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busca)}`,
+    embed: (busca) => `https://www.google.com/maps?q=${encodeURIComponent(busca)}&output=embed`,
+  };
 
   const registroLabel = (c) => {
     const { registroOrgao, registroNumero } = c.profissional;
@@ -138,6 +159,19 @@
       },
       medicalSpecialty: site.medicalSpecialty || "CosmeticDentistry",
     };
+
+    const endereco = getEndereco(c);
+    if (endereco?.rua) {
+      ld.address = {
+        "@type": "PostalAddress",
+        streetAddress: endereco.rua,
+        addressLocality: endereco.cidade,
+        addressRegion: endereco.uf,
+        postalCode: endereco.cep || undefined,
+        addressCountry: "BR",
+      };
+      ld.hasMap = mapsUrl.busca(endereco.busca);
+    }
 
     let script = document.getElementById("schema-jsonld");
     if (!script) {
@@ -435,6 +469,105 @@
       .join("");
   };
 
+  const MAP_STREETS = `
+    <svg class="map-streets" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="map-block" d="M28 34h96v70H28zM150 22h84v56h-84zM262 40h112v62H262zM40 140h70v90H40zM140 118h110v74H140zM284 138h84v58h-84zM150 222h92v58h-92zM272 228h106v52H272z"/>
+      <path class="map-road" d="M-10 116c80-6 150 8 230 0s130-16 200-4M132 -10c4 90-8 190 6 320M256 -10c-6 100 10 200 2 320M-10 212c110 8 240-4 420 6"/>
+      <path class="map-avenue" d="M-10 268C90 236 150 170 214 150s120-30 196-90"/>
+    </svg>`;
+
+  const applyConsultorio = (c) => {
+    const section = document.querySelector("#consultorio");
+    if (!section) return;
+
+    const cons = c.consultorio;
+    const endereco = getEndereco(c);
+    if (!endereco) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+
+    const title = section.querySelector("[data-bind='consultorio-title']");
+    if (title) title.textContent = cons.titulo || "O consultório";
+
+    const intro = section.querySelector("[data-bind='consultorio-intro']");
+    if (intro) {
+      intro.textContent = cons.intro || "";
+      intro.hidden = !cons.intro;
+    }
+
+    const gallery = section.querySelector("[data-bind='consultorio-fotos']");
+    if (gallery) {
+      const fotos = cons.fotos || [];
+      gallery.hidden = !fotos.length;
+      gallery.dataset.count = String(Math.min(fotos.length, 3));
+      gallery.innerHTML = fotos
+        .slice(0, 3)
+        .map(
+          (foto) => `
+        <figure class="place-photo">
+          <img src="${foto.src}" alt="${foto.alt || ""}" width="${foto.width || 800}" height="${foto.height || 600}" loading="lazy" decoding="async" />
+          ${foto.legenda ? `<figcaption>${foto.legenda}</figcaption>` : ""}
+        </figure>`
+        )
+        .join("");
+    }
+
+    const detalhes = [];
+    if (endereco.rua || endereco.regiao) {
+      const linhas = [endereco.rua, endereco.regiao, endereco.cep && `CEP ${endereco.cep}`].filter(Boolean);
+      detalhes.push(["local", endereco.rua ? "Endereço" : "Região", linhas.join("<br />")]);
+    }
+    if (cons.referencia) detalhes.push(["rota", "Como chegar", cons.referencia]);
+    if (cons.horarios?.length) {
+      const horas = cons.horarios
+        .map((h) => `<li><span>${h.dias}</span><span>${h.horas}</span></li>`)
+        .join("");
+      detalhes.push(["relogio", "Horários", `<ul class="place-hours">${horas}</ul>`]);
+    }
+    if (cons.estacionamento) detalhes.push(["carro", "Estacionamento", cons.estacionamento]);
+
+    const dl = section.querySelector("[data-bind='consultorio-detalhes']");
+    if (dl) {
+      dl.innerHTML = detalhes
+        .map(
+          ([nome, rotulo, valor]) => `
+        <div>
+          <dt>${icon(nome)}${rotulo}</dt>
+          <dd>${valor}</dd>
+        </div>`
+        )
+        .join("");
+    }
+
+    const temMapa = Boolean(endereco.rua && endereco.busca);
+
+    const rota = section.querySelector("[data-bind='consultorio-rota']");
+    if (rota) {
+      rota.hidden = !temMapa;
+      if (temMapa) {
+        rota.href = mapsUrl.rota(endereco.busca);
+        rota.innerHTML = `${icon("rota")}<span>Como chegar</span>`;
+      }
+    }
+
+    const info = section.querySelector("[data-bind='consultorio-info']");
+    const mapa = section.querySelector("[data-bind='consultorio-mapa']");
+    if (mapa) {
+      mapa.hidden = !temMapa;
+      info?.classList.toggle("place-info--solo", !temMapa);
+      mapa.innerHTML = temMapa
+        ? `
+        <div class="map-facade" data-map-src="${mapsUrl.embed(endereco.busca)}" data-map-title="Mapa: ${endereco.rua}, ${endereco.regiao}">
+          ${MAP_STREETS}
+          <span class="map-pin">${icon("local")}</span>
+          <button type="button" class="btn btn-primary map-load">Ver no mapa</button>
+        </div>`
+        : "";
+    }
+  };
+
   const applyAgendamento = (c) => {
     const title = document.querySelector("[data-bind='agendar-title']");
     if (title) title.textContent = c.agendamento.titulo;
@@ -515,6 +648,7 @@
       applyTecnica,
       applySobre,
       applyFaq,
+      applyConsultorio,
       applyAgendamento,
       applyFooter,
       applyFloat,

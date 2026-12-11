@@ -39,7 +39,10 @@ Scripts clássicos carregados no fim do `<body>`, nesta ordem (não são módulo
 
 1. `js/cliente.js` — dados
 2. `js/site.js` — preenche `<head>`, schema JSON-LD, ícones e todas as seções a partir de `[data-bind]`; ao terminar, marca `<html data-site-ready>` e dispara o evento `site:ready`
-3. `js/main.js` — comportamento (menu, destaque da seção visível no menu, cabeçalho ao rolar, FAQ, comparador de antes e depois). `#topo` é o hero, destino do nome no cabeçalho
+3. `js/main.js` — comportamento (menu, destaque da seção visível no menu, cabeçalho ao rolar, FAQ, comparador de antes e depois, mapa). `#topo` é o hero, destino do nome no cabeçalho
+
+- Mapa do `#consultorio`: o iframe do Google Maps só é criado no clique em “Ver no mapa”. Não carregue o mapa direto na página (peso e rastreamento antes de o visitante pedir).
+- Menu: vira botão (hambúrguer) até 900px, em `style.css` e no `matchMedia` do `main.js` — mude os dois juntos.
 
 - Texto fixo novo no HTML: adicione `data-bind="..."` no elemento, o campo correspondente em `cliente.js` e o preenchimento em `site.js`, e documente em `docs/CLIENTE.md` e `cliente.exemplo.js`.
 - `404.html` é autocontida (CSS inline, sem dados do cliente) — não depende de `css/` nem de `js/`.

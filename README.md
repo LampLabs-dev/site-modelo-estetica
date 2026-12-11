@@ -1,6 +1,6 @@
 # Site modelo — estética
 
-Modelo de site one-page para profissionais de estética e saúde (dentistas, harmonização, clínicas): hero com foto, casos com comparador de antes e depois, serviços, destaque de técnica, FAQ e agendamento pelo WhatsApp.
+Modelo de site one-page para profissionais de estética e saúde (dentistas, harmonização, clínicas): hero com foto, casos com comparador de antes e depois, serviços, destaque de técnica, FAQ, consultório (fotos, endereço, horários e mapa) e agendamento pelo WhatsApp.
 
 **HTML + CSS + JavaScript puro** — sem build, sem `npm install`, sem dependências (só Google Fonts).
 Os dados de demonstração são da **Dra. Mariana Alves**, uma profissional fictícia (registro, telefone e endereço não são reais).
@@ -35,7 +35,7 @@ css/style.css            Estilos
 js/cliente.js            Dados do cliente  ← editar aqui
 js/cliente.exemplo.js    Esqueleto comentado de cliente.js
 js/site.js               Lê cliente.js e preenche head, SEO, textos e seções
-js/main.js               Comportamento (menu, FAQ, comparador de antes e depois)
+js/main.js               Comportamento (menu, FAQ, comparador de antes e depois, mapa)
 assets/img/              Identidade (foto, compartilhamento, favicon, ícone)
 assets/casos/            Imagens de antes e depois
 docs/                    Documentação
