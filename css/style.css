@@ -45,6 +45,7 @@ html {
   scroll-padding-top: calc(var(--header-h) + 1rem);
   scrollbar-width: thin;
   scrollbar-color: var(--rose-deep) var(--porcelain);
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::-webkit-scrollbar {
